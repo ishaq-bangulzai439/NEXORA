@@ -1,0 +1,362 @@
+/* =================================
+   NEXORA ABOUT PAGE
+================================= */
+
+.about-page {
+  width: 100%;
+  min-height: 75vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.about-page .about-section {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 680px;
+  margin: 0 auto;
+  padding: 110px 40px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+/* ABOUT CONTENT */
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-eyebrow {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 22px;
+}
+
+.about-content h2 {
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.about-content h2 span {
+  display: block;
+  color: var(--primary);
+}
+
+.about-content > p {
+  max-width: 530px;
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* ABOUT POINTS */
+
+.about-points {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 28px;
+}
+
+.about-points div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-points div > span {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--primary);
+  background: var(--bg-secondary);
+  border-radius: 50%;
+}
+
+.about-points p {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ABOUT BUTTON */
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin-top: 32px;
+  padding: 14px 22px;
+  color: white;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.about-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-3px);
+}
+
+/* =================================
+   ABOUT VISUAL CARD
+================================= */
+
+.about-visual {
+  min-height: 400px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  perspective: 1200px;
+}
+
+.about-visual::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: var(--primary);
+  filter: blur(120px);
+  opacity: 0.15;
+  border-radius: 50%;
+}
+
+.about-visual-card {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 300px;
+  padding: 38px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+
+  transform:
+    rotateX(var(--rotate-x))
+    rotateY(var(--rotate-y));
+
+  transform-style: preserve-3d;
+  transition:
+    transform 0.18s ease-out,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  animation: floatingCard 5s ease-in-out infinite;
+
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* MOUSE GLOW */
+
+.about-visual-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    350px circle at var(--mouse-x) var(--mouse-y),
+    rgba(160, 100, 255, 0.24),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* SHINE EFFECT */
+
+.about-visual-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.13) 45%,
+    transparent 65%
+  );
+
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+}
+
+.about-visual-card:hover {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 25px 70px rgba(100, 70, 180, 0.18),
+    0 0 30px rgba(140, 90, 255, 0.12);
+}
+
+.about-visual-card:hover::before {
+  opacity: 1;
+}
+
+.about-visual-card:hover::after {
+  transform: translateX(120%);
+}
+
+/* CARD CONTENT */
+
+.about-visual-card > * {
+  position: relative;
+  z-index: 3;
+  transform: translateZ(25px);
+}
+
+.about-card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+
+  color: white;
+  background: var(--primary);
+  border-radius: 14px;
+
+  font-size: 23px;
+  margin-bottom: 30px;
+}
+
+.about-visual-card h3 {
+  color: var(--text-primary);
+  font-size: 29px;
+  line-height: 1.35;
+  letter-spacing: -1px;
+}
+
+.about-visual-card > p {
+  margin-top: 15px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 40px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =================================
+   FLOATING ANIMATION
+================================= */
+
+@keyframes floatingCard {
+  0%, 100% {
+    transform:
+      translateY(0)
+      rotateX(var(--rotate-x))
+      rotateY(var(--rotate-y));
+  }
+
+  50% {
+    transform:
+      translateY(-12px)
+      rotateX(var(--rotate-x))
+      rotateY(var(--rotate-y));
+  }
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+  .about-page .about-section {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 80px 25px;
+  }
+
+  .about-visual {
+    min-height: 350px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 500px) {
+  .about-page .about-section {
+    padding: 65px 20px;
+  }
+
+  .about-content h2 {
+    font-size: 39px;
+  }
+
+  .about-visual-card {
+    padding: 27px;
+  }
+
+  .about-visual-card h3 {
+    font-size: 25px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-visual-card {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  .about-visual-card:hover {
+    transform: none;
+  }
+
+  .about-btn {
+    transition: none;
+  }
+}

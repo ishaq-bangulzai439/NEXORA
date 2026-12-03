@@ -1,0 +1,39 @@
+NEXORA DELIVERY REPORT
+Prepared: 02 December 2026
+
+WHAT WAS REVIEWED AND UPDATED
+- Reviewed the uploaded React/Vite frontend and the PostgreSQL + Prisma backend source.
+- Preserved the existing frontend pages, styling, routes and Admin Dashboard UI.
+- Kept PostgreSQL + Prisma. No MongoDB replacement was made.
+- Removed the obsolete backend-mongodb-old directory from this delivery. It included a legacy .env file; that file and its contents are not included in the clean delivery.
+- Excluded node_modules, .git folders, dist output and generated local environment files from the delivery ZIP.
+- Added a missing Prisma migration for CMSContent and VisitorEvent. These models existed in schema.prisma but were absent from the existing initial SQL migration.
+- Renamed the Prisma config to the standard prisma.config.ts name so Prisma CLI can discover it when run from backend/.
+- Added working Express route files and server mounts for activity history, notifications and visitor analytics; the corresponding route files were empty and were not mounted in the uploaded source.
+- Added page-view tracking from the React router. It records route, referrer, browser timezone, visit timestamp, platform-provided country when available, and the authenticated account only when a valid token is supplied. It does not invent anonymous visitor names.
+- Added best-effort activity logging for project, task and profile changes.
+- Added a dedicated /admin/login route, admin-specific copy, a link from normal login, non-admin rejection on that route, and redirect to admin login when protected admin APIs return 401/403.
+- Kept public registration unable to choose an ADMIN role. First-admin creation remains a server-side script.
+- Added backend/.env.example and README-NEXORA-SETUP.md with setup, migration and first-admin instructions.
+
+STATIC CHECKS COMPLETED
+- `node --check` passed for all backend JavaScript source and script files.
+- Checked local backend import targets and route file presence.
+- Checked that the final package contains no .env file, node_modules, .git directory, dist directory, or obsolete backend-mongodb-old folder.
+- Confirmed the Prisma schema uses PostgreSQL and the new migration creates the CMS and visitor tables/indexes declared in the schema.
+
+NOT VERIFIED IN THIS ENVIRONMENT
+- A real PostgreSQL connection, migration execution and live API requests require the user's DATABASE_URL and database service.
+- Frontend `npm run lint` and `npm run build` were not rerun in this environment because the uploaded node_modules were intentionally excluded and platform-specific dependencies were present in the original archive.
+- Full browser QA at desktop/tablet/mobile sizes has not been completed.
+
+REMAINING INTEGRATION WORK / EXTERNAL DEPENDENCIES
+- The existing user Dashboard still persists several UI areas (including projects/tasks/team/messages/calendar/settings) in browser localStorage. Backend project/task APIs now exist, but the dashboard UI is not fully switched to server persistence in this delivery.
+- Email-based password reset/verification requires an email provider and delivery integration.
+- Contact form delivery requires an email/CRM endpoint.
+- AI generation tools require provider APIs and credentials; no paid API has been enabled.
+- Payments/subscriptions require a payment provider and webhook integration.
+- Country analytics uses country headers supplied by the hosting proxy (for example Cloudflare/Vercel). Local development will generally show Unknown unless a trusted proxy provides the header; no paid IP geolocation API was added.
+
+IMPORTANT SECURITY NOTE
+The uploaded archive contained a legacy backend-mongodb-old/.env file. It was excluded from the final ZIP. If any credentials in that old file were real and are still active, rotate them. Never send the new backend/.env file; configure it locally using backend/.env.example.

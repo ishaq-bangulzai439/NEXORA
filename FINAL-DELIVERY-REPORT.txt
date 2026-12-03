@@ -1,0 +1,43 @@
+NEXORA FINAL REVIEW — 03 DEC 2026
+
+SOURCE
+- Latest user upload: Nexora.zip
+- Delivery built from the uploaded source, not the earlier reviewed ZIP.
+
+BACKEND CLEANUP
+- Removed the obsolete Nexora/backend-mongodb-old directory in full, including its legacy node_modules, source, package files, and environment file.
+- Retained one active backend only: Nexora/backend, using Express + PostgreSQL + Prisma.
+- Removed backend-only accidental JSX file from src/services/api.js and restored that module as the intended API response helper because the existing unit tests import it.
+- Removed agent skill caches and transient server log/backup files from the package.
+- Excluded all .env files, node_modules, dist, and .git from the delivery archive.
+
+ADMIN LOGIN FIXES
+- Added frontend route /admin/login.
+- Added dedicated admin login UI mode in AuthPage.
+- Added POST /api/auth/admin/login.
+- Admin login checks the database user's role and rejects non-ADMIN accounts with HTTP 403.
+- Existing JWT signing and server-side protect/adminOnly authorization remain in place.
+- Admin dashboard redirects missing, expired, or non-admin sessions to /admin/login and clears the stale token.
+- Added npm scripts admin:create and admin:promote.
+
+ROUTE FIXES
+- Added activity route: GET /api/activity (authenticated).
+- Added analytics route: POST /api/analytics/visit.
+- Added notification routes: GET /api/notifications, PATCH /api/notifications/read-all, PATCH /api/notifications/:id/read, DELETE /api/notifications/:id (authenticated).
+- Mounted these routes in backend/src/server.js.
+
+TEST RESULTS
+- Backend JavaScript syntax checks: PASS.
+- Backend unit tests: 2 PASS, 0 FAIL (node --test test/*.test.js).
+- Full npm test originally auto-discovered DB/manual scripts as tests and failed without installed dependencies; package test script was narrowed to the actual test/*.test.js suite.
+- Frontend production build: NOT VERIFIED. Dependency installation timed out in this environment, so no successful Vite build is claimed.
+- Live PostgreSQL connection/migrations and admin login against a real database: NOT VERIFIED because database credentials and a running project database are not available in this environment.
+
+IMPORTANT DEPLOYMENT REQUIREMENTS
+- Copy backend/.env.example to backend/.env and supply a real PostgreSQL DATABASE_URL, a unique JWT_SECRET (32+ random characters), and a separate ANALYTICS_SALT.
+- Set CLIENT_URL and frontend VITE_API_URL to the deployed frontend/backend origins.
+- Run Prisma generate and apply the existing migrations before starting the backend.
+- Create/promote the admin account using the secure scripts and environment variables. No default admin password is embedded in this archive.
+
+HONEST STATUS
+The old MongoDB backend has been removed from this delivery archive and only the PostgreSQL + Prisma backend remains. Admin login flow and backend route wiring have been repaired at source level and syntax/unit checked. Production readiness still requires dependency installation, frontend build, real database migration, and live end-to-end verification.

@@ -1,0 +1,172 @@
+/* NEXORA cross-page theme polish. Loaded after the shared design system. */
+html[data-theme="dark"] body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :where(.navbar, .nav-dropdown, .nav-actions .nav-login,
+  .footer-newsletter, .testimonial-card, .pricing-card, .solution-benefit-card,
+  .solution-workflow-step, .about-visual-card, .contact-form, .auth-card,
+  .forgot-card, .ai-studio-workspace, .ai-tools-library, .ai-tool-card,
+  .studio-left, .studio-right, .nex-chat-sidebar,
+  .nex-chat-main, .nex-image-controls, .nex-image-preview, .nex-tool-fields,
+  .nex-tool-summary > div, .nex-dropdown-menu, .nex-upload-box,
+  .nex-dashboard-sidebar, .nex-dashboard-stat-card, .nex-dashboard-card,
+  .nex-dashboard-notification-panel, .nex-dashboard-history-summary > div,
+  .nex-dashboard-usage-card, .nex-dashboard-workspace-preview,
+  .stat-card, .feature-card, .visual-card) {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] :where(.nav-links > a, .nav-item > button,
+  .nav-actions .nav-login, .footer-column a, .footer-bottom-links a,
+  .about-content h2, .about-content > p, .solution-hero h1,
+  .solution-hero-content > p, .solution-visual-heading h3,
+  .solution-visual-heading p, .solution-mini-stats small,
+  .solution-mini-stats span, .pricing-heading h2, .pricing-heading > p,
+  .pricing-card h3, .pricing-card p, .pricing-card li,
+  .testimonials-heading h2, .testimonials-heading p, .testimonial-review,
+  .contact-heading h2, .contact-heading p, .contact-info h3,
+  .contact-info > p, .contact-info-item h4, .contact-info-item span,
+  .footer-brand > p, .footer-newsletter h2, .footer-newsletter p,
+  .footer-bottom p, .footer-bottom-credit, .features-heading h2,
+  .features-heading p, .stats-heading h2, .stats-heading p,
+  .hero-content h1, .hero-content p, .ai-studio-heading h2,
+  .ai-studio-heading p, .studio-left h3, .studio-left > p,
+  .studio-suggestions > span, .studio-preview-footer small,
+  .ai-tool-card h3, .ai-tool-card p, .nex-chat-header,
+  .nex-chat-welcome, .nex-dashboard-topbar h1,
+  .nex-dashboard-topbar p, .nex-dashboard-section-heading h2,
+  .nex-dashboard-section-heading p, .nex-dashboard-card-heading h3,
+  .nex-dashboard-card-heading p, .nex-dashboard-data-row,
+  .nex-dashboard-task-row, .nex-dashboard-member-row,
+  .nex-dashboard-history-summary, .nex-dashboard-usage-card,
+  .nex-dashboard-empty-state, .auth-intro h1, .auth-intro > p,
+  .auth-form-heading h2, .auth-form-heading p, .forgot-card h1,
+  .forgot-card > p) {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :where(.nav-dropdown a, .footer-column a,
+  .footer-bottom-links a, .nex-dashboard-menu-item,
+  .nex-dashboard-card-heading p, .nex-dashboard-stat-card > small,
+  .nex-dashboard-profile small, .nex-dashboard-date,
+  .nex-dashboard-member-role, .nex-dashboard-empty-state p,
+  .studio-status, .studio-preview-footer small, .ai-tool-card p,
+  .solution-trust-line, .footer-brand-tag) {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] :where(.nav-dropdown a:hover,
+  .footer-column a:hover, .footer-bottom-links a:hover,
+  .nex-dashboard-menu-item:hover, .nex-dashboard-menu-item.active) {
+  background: var(--card-hover-bg);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :where(.nav-dropdown, .footer-newsletter,
+  .testimonial-card, .pricing-card, .solution-benefit-card,
+  .solution-workflow-step, .about-visual-card, .contact-form,
+  .ai-tool-card, .nex-dashboard-card, .nex-dashboard-stat-card,
+  .nex-dashboard-notification-panel, .nex-dashboard-history-summary > div,
+  .nex-dashboard-usage-card, .nex-dashboard-workspace-preview,
+  .stat-card, .feature-card, .visual-card) {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] :where(input, textarea, select,
+  .studio-prompt-box, .nex-chat-composer, .nex-image-prompt,
+  .nex-tool-fields select, .nex-dashboard-search,
+  .nex-dashboard-data-row select, .nex-dashboard-edit-message textarea,
+  .nex-project-edit-form input) {
+  color: var(--text-primary);
+  background-color: #0d192a;
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] :where(input, textarea, select)::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+html[data-theme="dark"] :where(.studio-prompt-box textarea,
+  .nex-chat-composer textarea, .nex-dashboard-edit-message textarea) {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :where(.solution-visual-card,
+  .solution-mini-stats > div, .solution-benefit-card,
+  .solution-workflow-step, .nex-dashboard-data-row,
+  .nex-dashboard-task-row, .nex-dashboard-member-row,
+  .nex-dashboard-message, .nex-dashboard-notification-item,
+  .nex-dashboard-empty-state, .nex-tool-summary-group,
+  .nex-chat-preview-notice, .nex-tool-notice) {
+  background-color: var(--bg-secondary);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :where(.nex-dashboard-chart,
+  .nex-dashboard-placeholder, .nex-dashboard-calendar-day,
+  .nex-dashboard-calendar-controls button, .nex-dashboard-date,
+  .nex-dashboard-icon-btn, .nex-dashboard-role-select) {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :where(.pricing-card, .testimonial-card,
+  .feature-card, .stat-card, .solution-benefit-card,
+  .nex-dashboard-card, .nex-dashboard-stat-card,
+  .ai-tool-card, .about-visual-card, .contact-form,
+  .stat-card, .feature-card, .visual-card) {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .auth-page,
+html[data-theme="dark"] .forgot-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .forgot-card {
+  background: var(--card-bg);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .auth-field input,
+html[data-theme="dark"] .forgot-card form input {
+  background: #0d192a;
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .auth-field label,
+html[data-theme="dark"] .forgot-card form label {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .navbar {
+  background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .nexora-footer {
+  background: #0a1321;
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .nexora-footer :where(h2, h3, p, a, span) {
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  html[data-theme="dark"] .nav-links.mobile-open,
+  html[data-theme="dark"] .nav-actions.mobile-actions-open {
+    background: var(--card-bg);
+    border-color: var(--border);
+  }
+}

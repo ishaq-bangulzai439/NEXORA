@@ -1,0 +1,659 @@
+
+/* ================================
+   NEXORA NAVBAR — PREMIUM RESPONSIVE
+================================ */
+
+.navbar {
+  min-height: 82px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  /* FIX: Solid theme-aware background */
+  background-color: var(--bg-primary, var(--card-bg, var(--bg, #ffffff)));
+  background-image: none;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  isolation: isolate;
+}
+
+/* LOGO */
+
+.nav-logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo span {
+  color: var(--primary);
+}
+
+/* DESKTOP NAVIGATION */
+
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  gap: 25px;
+}
+
+.nav-links > a,
+.nav-item > button {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.25s ease;
+  text-decoration: none;
+}
+
+.nav-links > a:hover,
+.nav-item > button:hover {
+  color: var(--primary);
+}
+
+.nav-item {
+  position: relative;
+  padding: 28px 0;
+}
+
+.nav-item > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-dropdown-trigger svg {
+  color: var(--text-muted);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-item:hover .nav-dropdown-trigger svg,
+.nav-item:focus-within .nav-dropdown-trigger svg {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+/* DESKTOP DROPDOWNS */
+
+.nav-dropdown {
+  position: absolute;
+  top: 75px;
+  left: -15px;
+  min-width: 195px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown a {
+  padding: 11px 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-dropdown a:hover {
+  color: var(--primary);
+  background: var(--bg-secondary);
+}
+
+/* ACTION BUTTONS */
+
+.nav-actions {
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-actions button,
+.nav-actions a {
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.theme-btn,
+.nav-login {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.theme-btn {
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-btn:hover {
+  transform: rotate(12deg);
+  border-color: var(--primary);
+}
+
+.nav-signup {
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  transition: 0.25s ease;
+}
+
+.nav-signup:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* ================================
+   PRISM MOBILE TOGGLE
+================================ */
+
+.mobile-menu-toggle {
+  display: none;
+  position: relative;
+  width: 49px;
+  height: 49px;
+  padding: 0;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.toggle-orb {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--text-primary);
+  background: linear-gradient(
+    145deg,
+    rgba(99, 102, 241, 0.15),
+    rgba(139, 92, 246, 0.12),
+    rgba(59, 130, 246, 0.12)
+  );
+  transition: transform 0.4s ease, color 0.3s ease,
+    background 0.3s ease;
+}
+
+.toggle-orb svg {
+  transition: transform 0.4s ease;
+}
+
+.mobile-menu-toggle:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 18px rgba(124, 92, 255, 0.14);
+}
+
+.mobile-menu-toggle:active {
+  transform: scale(0.93);
+}
+
+.mobile-menu-toggle.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 18px rgba(124, 92, 255, 0.2),
+    inset 0 0 12px rgba(124, 92, 255, 0.08);
+}
+
+.mobile-menu-toggle.active .toggle-orb {
+  color: var(--primary);
+  transform: rotate(90deg);
+}
+
+.mobile-menu-toggle.active .toggle-orb svg {
+  transform: rotate(-90deg);
+}
+
+/* SUBTLE ORB PULSE */
+
+@keyframes prismPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(124, 92, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(124, 92, 255, 0.13);
+  }
+}
+
+.mobile-menu-toggle:not(.active) .toggle-orb {
+  animation: prismPulse 3.5s infinite;
+}
+
+/* ================================
+   TABLET ADJUSTMENTS
+================================ */
+
+@media (max-width: 1050px) and (min-width: 761px) {
+  .navbar {
+    padding: 0 3%;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links > a,
+  .nav-item > button {
+    font-size: 13px;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .nav-actions button,
+  .nav-actions a {
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+}
+
+/* ================================
+   MOBILE & SMALL TABLETS
+================================ */
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 76px;
+    padding: 13px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav-logo {
+    font-size: 25px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    border-top: 0 solid var(--border);
+    transition: max-height 0.45s ease, opacity 0.3s ease,
+      transform 0.35s ease, visibility 0.35s ease,
+      border-width 0.3s ease;
+  }
+
+  .nav-links.mobile-open {
+    max-height: 75vh;
+    overflow-y: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    border-top-width: 1px;
+    margin-top: 13px;
+    padding: 10px 0 5px;
+  }
+
+  .nav-links > a,
+  .nav-item > button {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 8px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .nav-links > a {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-item {
+    width: 100%;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-item > button {
+    background: transparent;
+    border: 0;
+  }
+
+  .nav-item:hover .nav-dropdown,
+  .nav-item:focus-within .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+  }
+
+  .nav-dropdown {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding: 0 8px 0 15px;
+    display: flex;
+    gap: 2px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+    transition: max-height 0.35s ease, opacity 0.25s ease,
+      visibility 0.3s ease, padding 0.3s ease;
+  }
+
+  .nav-dropdown.mobile-dropdown-open {
+    max-height: 320px;
+    padding-top: 4px;
+    padding-bottom: 10px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-dropdown a {
+    display: flex;
+    align-items: center;
+    min-height: 43px;
+    padding: 11px 13px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .nav-item:has(.mobile-dropdown-open)
+    .nav-dropdown-trigger svg {
+    transform: rotate(180deg);
+    color: var(--primary);
+  }
+
+  .nav-actions {
+    order: 4;
+    width: 100%;
+    display: none;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 0;
+    opacity: 0;
+  }
+
+  .nav-actions.mobile-actions-open {
+    display: flex;
+    padding: 13px 0 8px;
+    opacity: 1;
+    animation: navActionsReveal 0.35s ease both;
+  }
+
+  .nav-actions button,
+  .nav-actions a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .nav-actions .theme-btn {
+    min-width: 46px;
+  }
+
+  .nav-actions .nav-login {
+    flex: 1;
+  }
+
+  .nav-actions .nav-signup {
+    flex: 1.3;
+  }
+
+  /* Mobile dropdown text visibility */
+  .navbar .nav-item .nav-dropdown.mobile-dropdown-open,
+  .navbar .nav-item:hover .nav-dropdown.mobile-dropdown-open,
+  .navbar .nav-item:focus-within .nav-dropdown.mobile-dropdown-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  .navbar .nav-dropdown a {
+    color: var(--text-primary) !important;
+    background: var(--bg-secondary);
+    font-weight: 500;
+    width: 100%;
+  }
+
+  .navbar .nav-dropdown a:hover,
+  .navbar .nav-dropdown a:active {
+    color: var(--primary) !important;
+    background: var(--card-bg);
+  }
+
+  /* NEXORA ORBIT DOCK MOBILE TOGGLE */
+  .mobile-menu-toggle {
+    width: 112px;
+    height: 54px;
+    gap: 10px;
+    padding: 0 12px 0 9px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+    background: linear-gradient(135deg, var(--card-bg), var(--bg-secondary));
+    box-shadow: 0 8px 22px rgba(26, 48, 100, .10),
+      inset 0 1px 0 rgba(255,255,255,.72);
+  }
+
+  .toggle-orb {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    position: relative;
+    overflow: visible;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%,
+      rgba(91,133,255,.30),
+      rgba(53,99,233,.07) 72%);
+    box-shadow: inset 0 0 0 1px rgba(53,99,233,.16),
+      0 0 16px rgba(53,99,233,.12);
+  }
+
+  .toggle-orbit {
+    position: absolute;
+    border: 1px solid rgba(53,99,233,.5);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .toggle-orbit-one {
+    inset: 1px -3px;
+    border-width: 1.3px;
+    animation: nexoraOrbitSpin 7s linear infinite;
+  }
+
+  .toggle-orbit-two {
+    inset: 5px -5px;
+    border-style: dashed;
+    transform: scaleX(.58);
+    animation: nexoraOrbitSpinReverse 9s linear infinite;
+  }
+
+  .toggle-icon-stack {
+    position: relative;
+    z-index: 3;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+  }
+
+  .toggle-icon {
+    position: absolute;
+    transition: opacity .25s ease,
+      transform .42s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .toggle-icon-orbit {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  .toggle-icon-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.35);
+  }
+
+  .toggle-label {
+    font-size: 9px;
+    letter-spacing: 1.35px;
+    font-weight: 850;
+    color: var(--text-primary);
+  }
+
+  .mobile-menu-toggle.active {
+    transform: translateY(-1px);
+    box-shadow: 0 9px 25px rgba(53,99,233,.18),
+      inset 0 0 0 1px rgba(53,99,233,.12);
+  }
+
+  .mobile-menu-toggle.active .toggle-icon-orbit {
+    opacity: 0;
+    transform: rotate(90deg) scale(.35);
+  }
+
+  .mobile-menu-toggle.active .toggle-icon-close {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+    color: var(--primary);
+  }
+
+  .mobile-menu-toggle.active .toggle-orbit-one {
+    animation-duration: 2.5s;
+  }
+}
+
+/* ACTIONS REVEAL */
+
+@keyframes navActionsReveal {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+  .navbar {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .nav-logo {
+    font-size: 23px;
+  }
+
+  .mobile-menu-toggle {
+    width: 106px;
+    height: 50px;
+  }
+
+  .toggle-orb {
+    width: 33px;
+    height: 33px;
+  }
+
+  .nav-actions.mobile-actions-open {
+    gap: 7px;
+  }
+
+  .nav-actions button,
+  .nav-actions a {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+/* ORBIT ANIMATIONS */
+
+@keyframes nexoraOrbitSpin {
+  to {
+    transform: rotate(395deg);
+  }
+}
+
+@keyframes nexoraOrbitSpinReverse {
+  to {
+    transform: rotate(-415deg) scaleX(.58);
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after,
+  .toggle-orbit-one,
+  .toggle-orbit-two {
+    animation-duration: 0.01ms !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

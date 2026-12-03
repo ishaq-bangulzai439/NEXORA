@@ -1,0 +1,25 @@
+NEXORA FRONTEND POLISH NOTES
+
+- Connected the Home hero CTAs to the signup and Features pages.
+- Connected the About page CTA to the Features page.
+- Connected pricing plan CTAs to the signup page. Pricing is a design preview, not an active payment/subscription system.
+- Kept Home links pointed at the original named Home tab on desktop; standalone pages continue using the shared nexora-pages tab.
+- Added dark-theme styling for the Dashboard Preview and a shared cross-page dark-theme override layer.
+- Improved shared form-control theme colors, placeholder contrast, text wrapping, and small-screen container spacing.
+- Made theme preference initialization/storage resilient when localStorage is unavailable.
+- Added local persistence for dashboard projects, tasks, team members, messages, and calendar events.
+- Kept backend/API service files unchanged.
+
+Validation performed:
+- ESLint source check: PASS.
+- CSS parser: PASS (20/20 CSS files).
+- Static href route audit: PASS.
+- React Router Link destination audit: PASS.
+- AI Studio tool definitions: 14 found.
+
+Not completed in this environment:
+- Browser-based visual inspection across every page/theme/viewport.
+- Full interactive browser QA.
+- Production build: blocked because the uploaded dependencies contain Windows Rolldown native files but not the Linux native binding. Dependency installation did not complete in this environment.
+
+AI generation, authentication, password reset delivery, payment/subscription processing, and contact-form delivery still require backend/API integration. UI previews and local demo interactions are not live AI or production services.

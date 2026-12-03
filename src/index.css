@@ -1,0 +1,202 @@
+
+:root {
+  /* Light Theme */
+  --text: #45404f;
+  --text-h: #171321;
+  --bg: #ffffff;
+
+  /* Cards & Surfaces */
+  --card-bg: #ffffff;
+  --card-hover: #faf8ff;
+  --surface: #f7f5fa;
+
+  /* Borders */
+  --border: #e2dfe8;
+
+  /* Code */
+  --code-bg: #f1edf7;
+
+  /* Accent */
+  --accent: #852be8;
+  --accent-bg: rgba(133, 43, 232, 0.09);
+  --accent-border: rgba(133, 43, 232, 0.4);
+
+  /* Social */
+  --social-bg: #f3eff8;
+
+  /* Shadows */
+  --shadow:
+    0 10px 25px rgba(35, 20, 55, 0.07),
+    0 3px 8px rgba(35, 20, 55, 0.04);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #c4bdcf;
+    --text-h: #f8f6fc;
+    --bg: #15131c;
+
+    --card-bg: #201c2b;
+    --card-hover: #292337;
+    --surface: #1b1725;
+
+    --border: #393244;
+    --code-bg: #292334;
+
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.14);
+    --accent-border: rgba(192, 132, 252, 0.45);
+
+    --social-bg: #292334;
+
+    --shadow:
+      0 10px 25px rgba(0, 0, 0, 0.3),
+      0 3px 8px rgba(0, 0, 0, 0.2);
+
+    color-scheme: dark;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+/* Global */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headings */
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
+/* Paragraphs */
+p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Cards */
+.card,
+[class*="card"],
+[class*="Card"] {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  transition: background-color 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              transform 0.25s ease;
+}
+
+.card:hover,
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+/* Code */
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 5px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}

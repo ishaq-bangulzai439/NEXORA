@@ -1,0 +1,87 @@
+
+/* =========================================
+   NEXORA — GLOBAL THEME VARIABLES
+========================================= */
+
+:root {
+  font-family: "Inter", sans-serif;
+
+  /* BRAND COLORS */
+  --primary: #3563E9;
+  --primary-hover: #244FC7;
+  --secondary: #64748B;
+  --accent: #38BDF8;
+
+  /* LIGHT THEME */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F7FB;
+  --bg-tertiary: #EDF1F7;
+
+  --text-primary: #172033;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+
+  /* BORDERS & SURFACES */
+  --border: #E2E8F0;
+  --card-bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --card-hover-bg: #F9FAFF;
+
+  /* SHADOWS */
+  --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  --card-hover-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+
+  /* GRADIENTS */
+  --brand-gradient: linear-gradient(135deg, #3563E9, #38BDF8);
+  --card-gradient: linear-gradient(145deg, #FFFFFF, #F5F7FB);
+
+  /* CARD DESIGN */
+  --card-radius: 22px;
+  --card-border: 1px solid var(--border);
+  --card-transition: 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  /* LAYOUT */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --container-width: 1280px;
+
+  /* BACKWARD-COMPATIBLE VARIABLE NAMES */
+  --bg: var(--bg-primary);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+}
+
+/* =========================================
+   NEXORA — DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+  --bg-primary: #0B1220;
+  --bg-secondary: #111C2E;
+  --bg-tertiary: #1A2940;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #A7B4C8;
+  --text-muted: #74839A;
+
+  --border: #26364D;
+  --card-bg: #111C2E;
+  --surface: #111C2E;
+  --card-hover-bg: #17243A;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --card-hover-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+
+  --brand-gradient: linear-gradient(135deg, #4777FF, #38BDF8);
+  --card-gradient: linear-gradient(145deg, #142137, #111C2E);
+
+  /* BACKWARD-COMPATIBLE VARIABLE NAMES */
+  --bg: var(--bg-primary);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+}

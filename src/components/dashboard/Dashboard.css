@@ -1,0 +1,3100 @@
+.nex-dashboard {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.nex-dashboard * {
+  box-sizing: border-box;
+}
+
+.nex-dashboard-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 0;
+  padding: 30px 20px;
+  background: #17152a;
+  color: #fff;
+}
+
+.nex-dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 55px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nex-dashboard-brand span {
+  color: #a78bfa;
+  font-size: 28px;
+}
+
+.nex-dashboard-label {
+  margin: 0 0 15px 10px;
+  color: #89849f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.nex-dashboard-menu {
+  display: grid;
+  gap: 7px;
+}
+
+.nex-dashboard-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #aaa6bd;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nex-dashboard-menu-item span {
+  width: 20px;
+  flex-shrink: 0;
+  color: #a78bfa;
+  text-align: center;
+}
+
+.nex-dashboard-menu-item:hover,
+.nex-dashboard-menu-item.active {
+  background: rgba(167, 139, 250, 0.15);
+  color: #fff;
+}
+
+.nex-dashboard-menu-item.active {
+  box-shadow: inset 3px 0 #a78bfa;
+}
+
+.nex-dashboard-sidebar-bottom {
+  margin-top: auto;
+}
+
+.nex-dashboard-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 17px 5px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nex-dashboard-avatar {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #6d5ce7);
+  color: #fff;
+  font-weight: 800;
+}
+
+.nex-dashboard-profile strong,
+.nex-dashboard-profile small {
+  display: block;
+  font-size: 11px;
+}
+
+.nex-dashboard-profile small {
+  margin-top: 5px;
+  color: #aaa6bd;
+}
+
+.nex-dashboard-main {
+  min-width: 0;
+  padding: 42px clamp(20px, 4vw, 55px);
+}
+
+.nex-dashboard-topbar,
+.nex-dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nex-dashboard-greeting {
+  color: #9276e9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nex-dashboard-topbar h1 {
+  margin: 10px 0 7px;
+  font-size: clamp(27px, 4vw, 38px);
+  letter-spacing: -1.5px;
+}
+
+.nex-dashboard-topbar p,
+.nex-dashboard-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.nex-dashboard-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.nex-dashboard-icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.nex-dashboard-section {
+  margin-top: 48px;
+}
+
+.nex-dashboard-section-heading {
+  margin-bottom: 22px;
+}
+
+.nex-dashboard-section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.nex-dashboard-date {
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.nex-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nex-dashboard-stat-card,
+.nex-dashboard-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.035);
+}
+
+.nex-dashboard-stat-card {
+  transition: 0.3s ease;
+}
+
+.nex-dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #a78bfa;
+}
+
+.nex-dashboard-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nex-dashboard-stat-icon {
+  color: #9679ed;
+  font-size: 20px;
+}
+
+.nex-dashboard-stat-card > strong {
+  display: block;
+  margin: 18px 0 9px;
+  font-size: clamp(20px, 2vw, 27px);
+}
+
+.nex-dashboard-stat-card > small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nex-dashboard-stat-card > small span,
+.nex-dashboard-card-heading > span {
+  color: #16a477;
+  font-weight: 800;
+}
+
+.nex-dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 17px;
+  margin-top: 18px;
+}
+
+.nex-dashboard-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.nex-dashboard-card-heading h3 {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.nex-dashboard-card-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nex-dashboard-card-heading > span {
+  font-size: 11px;
+}
+
+.nex-dashboard-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 205px;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 0 5px;
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 49px,
+    var(--border) 50px
+  );
+}
+
+.nex-dashboard-bar-column {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.nex-dashboard-bar-column span {
+  width: 100%;
+  max-width: 30px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #b49aff, #7660d9);
+  animation: nexBarGrow 0.8s ease both;
+  transition: filter 0.25s ease;
+}
+
+.nex-dashboard-bar-column span:hover {
+  filter: brightness(1.2);
+}
+
+.nex-dashboard-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nex-dashboard-activity {
+  margin-top: 15px;
+}
+
+.nex-dashboard-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nex-dashboard-activity-item:last-child {
+  border-bottom: 0;
+}
+
+.nex-dashboard-activity-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(151, 121, 237, 0.13);
+  color: #9679ed;
+}
+
+.nex-dashboard-activity-item strong {
+  display: block;
+  font-size: 11px;
+}
+
+.nex-dashboard-activity-item p {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.nex-dashboard-activity-item small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.nex-dashboard-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.nex-dashboard-placeholder > span {
+  color: #9679ed;
+  font-size: 38px;
+}
+
+.nex-dashboard-placeholder h3 {
+  margin: 12px 0 0;
+}
+
+.nex-dashboard-placeholder p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nex-dashboard-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@keyframes nexBarGrow {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+/* Functional Sections */
+
+.nex-dashboard-full-card {
+  width: 100%;
+}
+
+.nex-dashboard-form-row {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0 17px;
+}
+
+.nex-dashboard-form-row input,
+.nex-dashboard-search,
+.nex-dashboard-stack-form input,
+.nex-dashboard-stack-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.nex-dashboard-form-row input:focus,
+.nex-dashboard-search:focus,
+.nex-dashboard-stack-form input:focus,
+.nex-dashboard-stack-form textarea:focus {
+  border-color: #9679ed;
+}
+
+.nex-dashboard-form-row button,
+.nex-dashboard-stack-form button {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #8065df;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nex-dashboard-form-row button:hover,
+.nex-dashboard-stack-form button:hover {
+  background: #6d52cc;
+  transform: translateY(-2px);
+}
+
+.nex-dashboard-search {
+  margin-bottom: 15px;
+}
+
+.nex-dashboard-data-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.nex-dashboard-data-row,
+.nex-dashboard-task-row,
+.nex-dashboard-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.nex-dashboard-data-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.nex-dashboard-data-main strong,
+.nex-dashboard-data-main small,
+.nex-dashboard-task-row strong,
+.nex-dashboard-task-row small,
+.nex-dashboard-member-row strong,
+.nex-dashboard-member-row small {
+  display: block;
+}
+
+.nex-dashboard-data-main strong,
+.nex-dashboard-task-row strong,
+.nex-dashboard-member-row strong {
+  font-size: 12px;
+}
+
+.nex-dashboard-data-main small,
+.nex-dashboard-task-row small,
+.nex-dashboard-member-row small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nex-dashboard-data-row select {
+  max-width: 145px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.nex-dashboard-progress-track {
+  height: 6px;
+  margin: 12px 0 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.nex-dashboard-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a78bfa, #6d5ce7);
+  transition: width 0.3s ease;
+}
+
+.nex-dashboard-task-row label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.nex-dashboard-task-row label > span {
+  min-width: 0;
+}
+
+.nex-dashboard-task-row input,
+.nex-dashboard-setting-row input {
+  width: 17px;
+  height: 17px;
+  accent-color: #8065df;
+  flex-shrink: 0;
+}
+
+.nex-dashboard-task-row .is-complete strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.nex-dashboard-delete-btn {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: #d35d6e;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nex-dashboard-empty {
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Calendar */
+
+.nex-dashboard-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+  gap: 17px;
+}
+
+.nex-dashboard-calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0 17px;
+}
+
+.nex-dashboard-calendar-controls strong {
+  font-size: 14px;
+}
+
+.nex-dashboard-calendar-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nex-dashboard-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.nex-dashboard-calendar-weekday {
+  padding: 10px 2px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.nex-dashboard-calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-height: 75px;
+  padding: 8px 5px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 11px;
+}
+
+.nex-dashboard-calendar-day.today {
+  border-color: #9679ed;
+  background: rgba(150, 121, 237, 0.1);
+}
+
+.nex-dashboard-calendar-day.empty {
+  border-color: transparent;
+  background: transparent;
+}
+
+.nex-dashboard-calendar-day small {
+  width: 100%;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(150, 121, 237, 0.15);
+  color: var(--text);
+  font-size: 8px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard-stack-form {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.nex-dashboard-stack-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nex-dashboard-stack-form textarea {
+  resize: vertical;
+}
+
+.nex-dashboard-stack-form button {
+  width: 100%;
+}
+
+.nex-dashboard-upcoming {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.nex-dashboard-upcoming h4 {
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.nex-dashboard-upcoming > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+}
+
+.nex-dashboard-upcoming small,
+.nex-dashboard-upcoming p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Team */
+
+.nex-dashboard-member-row {
+  justify-content: flex-start;
+}
+
+.nex-dashboard-member-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.nex-dashboard-member-role {
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(150, 121, 237, 0.12);
+  color: #9679ed;
+  font-size: 10px;
+}
+
+.nex-dashboard-member-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.nex-dashboard-member-actions .nex-dashboard-delete-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 7px;
+}
+
+/* Messages */
+
+.nex-dashboard-chat {
+  display: grid;
+  gap: 16px;
+  max-height: 420px;
+  min-height: 180px;
+  margin-top: 22px;
+  padding: 18px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.nex-dashboard-message {
+  width: fit-content;
+  max-width: 85%;
+  padding: 15px 17px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  overflow-wrap: anywhere;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nex-dashboard-message:hover {
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.07);
+}
+
+.nex-dashboard-message.own {
+  justify-self: end;
+  border-color: rgba(99, 91, 255, 0.3);
+  background: rgba(99, 91, 255, 0.09);
+  border-bottom-right-radius: 5px;
+}
+
+.nex-dashboard-message strong {
+  font-size: 10px;
+}
+
+.nex-dashboard-message p {
+  margin: 7px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard-message small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.nex-dashboard-edit-message {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.nex-dashboard-edit-message textarea {
+  width: 100%;
+  min-height: 85px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nex-dashboard-edit-message textarea:focus {
+  border-color: #635bff;
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #635bff;
+  border-radius: 8px;
+  background: #635bff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions button:not(.nex-dashboard-delete-btn):hover {
+  background: #5048e5;
+  border-color: #5048e5;
+  transform: translateY(-1px);
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions .nex-dashboard-delete-btn,
+.nex-dashboard-message > .nex-dashboard-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  height: 36px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid #efcaca;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #c43d3d;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions .nex-dashboard-delete-btn {
+  margin-top: 0;
+}
+
+.nex-dashboard-message .nex-dashboard-delete-btn:hover {
+  background: #ffe1e1;
+  border-color: #e5aaaa;
+  transform: translateY(-1px);
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.nex-dashboard-edited-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #eaf7ef;
+  color: #25834b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* AI Studio */
+
+.nex-dashboard-ai {
+  max-width: 850px;
+}
+
+.nex-dashboard-ai-response {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(150, 121, 237, 0.3);
+  border-radius: 11px;
+  background: rgba(150, 121, 237, 0.08);
+}
+
+.nex-dashboard-ai-response strong {
+  font-size: 12px;
+}
+
+.nex-dashboard-ai-response p,
+.nex-dashboard-demo-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.nex-dashboard-demo-note {
+  margin-top: 20px;
+}
+
+.nex-dashboard-ai-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.nex-ai-copy-btn,
+.nex-ai-clear-btn {
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-ai-copy-btn {
+  background: #635bff;
+  color: #fff;
+  border: 1px solid #635bff;
+}
+
+.nex-ai-copy-btn:hover {
+  background: #5048e5;
+  border-color: #5048e5;
+}
+
+.nex-ai-clear-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.nex-ai-clear-btn:hover {
+  background: #fff1f2;
+  color: #e11d48;
+  border-color: #fecdd3;
+}
+
+/* Settings */
+
+.nex-dashboard-settings-list {
+  margin-top: 20px;
+}
+
+.nex-dashboard-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.nex-dashboard-setting-row > span {
+  display: grid;
+  gap: 6px;
+}
+
+.nex-dashboard-setting-row strong {
+  font-size: 12px;
+}
+
+.nex-dashboard-setting-row small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Notification Panel */
+
+.nex-dashboard-notification-wrap {
+  position: relative;
+}
+
+.nex-dashboard-notification-wrap .nex-dashboard-icon-btn {
+  position: relative;
+}
+
+.nex-dashboard-notification-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #e05b70;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.nex-dashboard-notification-panel {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  z-index: 20;
+  width: min(330px, calc(100vw - 35px));
+  max-height: 380px;
+  padding: 16px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.nex-dashboard-notification-panel .nex-dashboard-card-heading {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.nex-dashboard-notification-panel .nex-dashboard-card-heading strong {
+  font-size: 13px;
+}
+
+.nex-dashboard-notification-panel .nex-dashboard-card-heading button {
+  border: 0;
+  background: transparent;
+  color: #9679ed;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nex-dashboard-notification-item {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  padding: 12px 5px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nex-dashboard-notification-item strong {
+  font-size: 11px;
+}
+
+.nex-dashboard-notification-item small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nex-dashboard-notification-item.read {
+  opacity: 0.55;
+}
+
+/* Dropdown Visibility */
+
+.nex-dashboard select {
+  background-color: #171b2e;
+  color: #fff;
+  border: 1px solid #3b425c;
+}
+
+.nex-dashboard select option {
+  background-color: #171b2e;
+  color: #fff;
+}
+
+.nex-dashboard select:focus {
+  outline: none;
+  border-color: #8b78ff;
+  box-shadow: 0 0 0 3px rgba(139, 120, 255, 0.15);
+}
+
+.nex-dashboard-role-select {
+  min-width: 145px;
+  max-width: 100%;
+  padding: 9px 30px 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nex-dashboard-role-select:focus {
+  border-color: #635bff;
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.12);
+}
+
+/* Responsive Tablet */
+
+@media (max-width: 1100px) {
+  .nex-dashboard {
+    grid-template-columns: 215px minmax(0, 1fr);
+  }
+
+  .nex-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nex-dashboard-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .nex-dashboard-calendar-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive Mobile */
+
+@media (max-width: 700px) {
+  .nex-dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .nex-dashboard-sidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    padding: 15px 14px;
+  }
+
+  .nex-dashboard-brand {
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+
+  .nex-dashboard-label,
+  .nex-dashboard-sidebar-bottom {
+    display: none;
+  }
+
+  .nex-dashboard-menu {
+    display: flex;
+    width: 100%;
+    gap: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 7px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nex-dashboard-menu-item {
+    width: auto;
+    min-height: 40px;
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 10px 12px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .nex-dashboard-menu-item.active {
+    box-shadow: inset 0 -3px #a78bfa;
+  }
+
+  .nex-dashboard-main {
+    width: 100%;
+    padding: 24px 15px;
+  }
+
+  .nex-dashboard-topbar {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nex-dashboard-topbar h1 {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+  }
+
+  .nex-dashboard-topbar p {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .nex-dashboard-top-actions {
+    gap: 8px;
+  }
+
+  .nex-dashboard-top-actions .nex-dashboard-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nex-dashboard-icon-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nex-dashboard-section {
+    margin-top: 30px;
+  }
+
+  .nex-dashboard-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nex-dashboard-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .nex-dashboard-section-heading p {
+    font-size: 11px;
+  }
+
+  .nex-dashboard-date {
+    flex-shrink: 0;
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .nex-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nex-dashboard-stat-card {
+    padding: 14px 12px;
+  }
+
+  .nex-dashboard-stat-top {
+    font-size: 10px;
+  }
+
+  .nex-dashboard-stat-card > strong {
+    margin: 13px 0 7px;
+    font-size: 21px;
+  }
+
+  .nex-dashboard-stat-card > small {
+    font-size: 9px;
+  }
+
+  .nex-dashboard-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    margin-top: 14px;
+  }
+
+  .nex-dashboard-card {
+    padding: 15px;
+  }
+
+  .nex-dashboard-chart {
+    height: 155px;
+    gap: 6px;
+    margin-top: 22px;
+  }
+
+  .nex-dashboard-bar-column span {
+    max-width: 22px;
+  }
+
+  .nex-dashboard-chart-labels {
+    font-size: 9px;
+  }
+
+  .nex-dashboard-activity-item {
+    gap: 10px;
+  }
+
+  .nex-dashboard-footer {
+    margin-top: 30px;
+  }
+}
+
+/* Small Phones */
+
+@media (max-width: 600px) {
+  .nex-dashboard-form-row {
+    flex-direction: column;
+  }
+
+  .nex-dashboard-form-row button {
+    width: 100%;
+  }
+
+  .nex-dashboard-data-row,
+  .nex-dashboard-task-row,
+  .nex-dashboard-member-row {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .nex-dashboard-data-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nex-dashboard-data-row select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .nex-dashboard-calendar-day {
+    min-height: 57px;
+    padding: 5px 3px;
+    font-size: 9px;
+  }
+
+  .nex-dashboard-calendar-day small {
+    font-size: 7px;
+  }
+
+  .nex-dashboard-member-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .nex-dashboard-member-row > div {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+
+  .nex-dashboard-member-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .nex-dashboard-member-role {
+    max-width: none;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .nex-dashboard-role-select {
+    min-width: 125px;
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .nex-dashboard-notification-panel {
+    right: -45px;
+  }
+}
+
+/* Extra Small Phones */
+
+@media (max-width: 380px) {
+  .nex-dashboard-main {
+    padding: 20px 12px;
+  }
+
+  .nex-dashboard-topbar h1 {
+    font-size: 23px;
+  }
+
+  .nex-dashboard-greeting {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+
+  .nex-dashboard-topbar p {
+    font-size: 11px;
+  }
+
+  .nex-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .nex-dashboard-stat-card {
+    padding: 12px 10px;
+  }
+
+  .nex-dashboard-stat-top {
+    font-size: 9px;
+  }
+
+  .nex-dashboard-stat-card > strong {
+    font-size: 19px;
+  }
+
+  .nex-dashboard-date {
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  .nex-dashboard-card {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nex-dashboard-bar-column span {
+    animation: none;
+  }
+}
+
+/* NEXORA Messages - Refined Delete Button */
+
+.nex-dashboard-message small {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nex-dashboard-message .nex-dashboard-delete-btn,
+.nex-dashboard-message .nex-dashboard-ai-actions button.nex-dashboard-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 62px;
+  height: 29px;
+  margin: 10px 0 0;
+  padding: 0 11px;
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.09);
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-dashboard-message .nex-dashboard-ai-actions button.nex-dashboard-delete-btn {
+  margin-top: 0;
+}
+
+.nex-dashboard-message .nex-dashboard-delete-btn:hover {
+  background: #dc4545;
+  border-color: #dc4545;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.nex-dashboard-message .nex-dashboard-delete-btn:active {
+  transform: scale(0.96);
+}
+
+/* Project Progress - Final Responsive Fix */
+
+.nex-dashboard-project-progress-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.nex-dashboard-project-progress {
+  min-width: 0;
+}
+
+.nex-dashboard-project-progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.nex-dashboard-project-progress-info strong {
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard-project-progress-info span {
+  flex-shrink: 0;
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nex-dashboard-project-progress .nex-dashboard-progress-track {
+  width: 100%;
+  height: 7px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* Prevent dashboard content from creating page-level overflow. */
+
+.nex-dashboard {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.nex-dashboard-sidebar,
+.nex-dashboard-main,
+.nex-dashboard-content,
+.nex-dashboard-card,
+.nex-dashboard-section,
+.nex-dashboard-topbar,
+.nex-dashboard-section-heading {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nex-dashboard-main {
+  min-width: 0;
+}
+
+/* Mobile navigation swipe without showing a scrollbar. */
+
+@media (max-width: 700px) {
+  .nex-dashboard {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .nex-dashboard-sidebar {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .nex-dashboard-menu {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    touch-action: pan-x;
+  }
+
+  .nex-dashboard-menu::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .nex-dashboard-menu-item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .nex-dashboard-main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .nex-dashboard-topbar {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .nex-dashboard-topbar > :first-child {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .nex-dashboard-top-actions {
+    flex: 0 0 auto;
+    max-width: 100%;
+    margin-left: auto;
+  }
+
+  .nex-dashboard-section-heading {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .nex-dashboard-section-heading > * {
+    min-width: 0;
+  }
+
+  .nex-dashboard-stats,
+  .nex-dashboard-content,
+  .nex-dashboard-calendar-layout {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nex-dashboard-card,
+  .nex-dashboard-stat-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nex-dashboard-project-progress,
+  .nex-dashboard-project-progress-list,
+  .nex-dashboard-project-progress-info {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nex-dashboard-project-progress-info strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .nex-dashboard-project-progress-info span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .nex-dashboard-data-row,
+  .nex-dashboard-task-row,
+  .nex-dashboard-member-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nex-dashboard-chat,
+  .nex-dashboard-message {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Additional safeguards for narrow phones. */
+
+@media (max-width: 380px) {
+  .nex-dashboard-topbar {
+    gap: 9px;
+  }
+
+  .nex-dashboard-topbar > :first-child {
+    flex-basis: 150px;
+  }
+
+  .nex-dashboard-top-actions {
+    gap: 6px;
+  }
+
+  .nex-dashboard-menu {
+    gap: 5px;
+  }
+
+  .nex-dashboard-menu-item {
+    gap: 6px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 11px;
+  }
+
+  .nex-dashboard-project-progress-info {
+    gap: 8px;
+  }
+
+  .nex-dashboard-project-progress-info strong {
+    font-size: 12px;
+  }
+
+  .nex-dashboard-project-progress-info span {
+    font-size: 11px;
+  }
+}
+
+
+/* NEXORA Project Management Controls */
+
+.nex-project-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.nex-project-edit-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.nex-project-action-buttons,
+.nex-project-management-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nex-project-action-buttons button,
+.nex-project-management-actions button {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.nex-project-management-actions {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 115px;
+}
+
+.nex-project-management-actions select {
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.nex-project-management-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nex-project-progress-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.nex-project-progress-control input {
+  width: 100%;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .nex-dashboard-data-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nex-project-management-actions {
+    width: 100%;
+  }
+}
+
+/* NEXORA - Professional Project Controls */
+
+/* Edit, Save and Add Project */
+.nex-project-action-buttons button:first-child,
+.nex-project-management-actions button:not(.nex-dashboard-delete-btn),
+.nex-dashboard-form-row button {
+  background: linear-gradient(135deg, #8065e9, #6848d8);
+  color: #ffffff;
+  border: 1px solid #927cf0;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.nex-project-action-buttons button:first-child:hover,
+.nex-project-management-actions button:not(.nex-dashboard-delete-btn):hover,
+.nex-dashboard-form-row button:hover {
+  background: linear-gradient(135deg, #927cf0, #7659e5);
+  transform: translateY(-1px);
+}
+
+/* Cancel */
+.nex-project-action-buttons button:last-child {
+  background: #151d30;
+  color: #cbd5e1;
+  border: 1px solid #34415c;
+  border-radius: 9px;
+}
+
+/* Delete */
+.nex-project-management-actions .nex-dashboard-delete-btn {
+  background: rgba(239, 68, 68, 0.10);
+  color: #ff727c;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.nex-project-management-actions .nex-dashboard-delete-btn:hover {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+/* Status Dropdown */
+.nex-project-management-actions select {
+  background: #111a2b;
+  color: #f1f5f9;
+  border: 1px solid #34415c;
+  border-radius: 9px;
+  outline: none;
+}
+
+.nex-project-management-actions select:focus {
+  border-color: #927cf0;
+}
+
+/* Progress Slider */
+.nex-project-progress-control input[type="range"] {
+  width: 100%;
+  accent-color: #8065e9;
+  cursor: pointer;
+}
+
+/* Edit Inputs */
+.nex-project-edit-form input {
+  background: #111a2b;
+  color: #f1f5f9;
+  border: 1px solid #34415c;
+  border-radius: 9px;
+}
+
+.nex-project-edit-form input:focus {
+  outline: none;
+  border-color: #927cf0;
+  box-shadow: 0 0 0 3px rgba(128, 101, 233, 0.15);
+}
+
+
+
+/* =========================================
+   NEXORA DASHBOARD - NEW SECTIONS
+   Activity History, Usage & Workspace
+========================================= */
+
+/* Shared section improvements */
+
+.nex-dashboard-history-summary,
+.nex-dashboard-usage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.nex-dashboard-history-summary > div,
+.nex-dashboard-usage-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius, 16px);
+  background: var(--surface);
+  box-shadow: var(--card-shadow, 0 4px 18px rgba(20, 20, 40, 0.04));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nex-dashboard-history-summary > div:hover,
+.nex-dashboard-usage-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow, 0 12px 28px rgba(20, 20, 40, 0.09));
+}
+
+.nex-dashboard-history-summary strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 30px;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.nex-dashboard-history-summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Activity History */
+
+.nex-dashboard-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nex-dashboard-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 19px 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nex-dashboard-history-item:last-child {
+  border-bottom: none;
+}
+
+.nex-dashboard-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: rgba(124, 92, 255, 0.12);
+  color: #9478ff;
+  font-size: 17px;
+}
+
+.nex-dashboard-history-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.nex-dashboard-history-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nex-dashboard-history-item p {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard-history-item small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nex-dashboard-history-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+}
+
+.nex-dashboard-history-footer small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nex-dashboard-empty-state {
+  padding: 45px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  background: var(--bg);
+}
+
+.nex-dashboard-empty-state > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 15px;
+  border-radius: 17px;
+  background: rgba(124, 92, 255, 0.12);
+  color: #9478ff;
+  font-size: 25px;
+}
+
+.nex-dashboard-empty-state h4 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.nex-dashboard-empty-state p {
+  max-width: 430px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Usage Overview */
+
+.nex-dashboard-usage-notice {
+  padding: 17px 19px;
+  margin-bottom: 23px;
+  border: 1px solid rgba(124, 92, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(124, 92, 255, 0.07);
+}
+
+.nex-dashboard-usage-notice strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.nex-dashboard-usage-notice p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.nex-dashboard-usage-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nex-dashboard-usage-card {
+  min-width: 0;
+}
+
+.nex-dashboard-usage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+.nex-dashboard-usage-top > span:first-child {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.nex-dashboard-usage-card > strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.nex-dashboard-usage-card > small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nex-dashboard-usage-progress {
+  padding: 22px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.nex-dashboard-usage-progress .nex-dashboard-card-heading {
+  margin-bottom: 20px;
+}
+
+.nex-dashboard-usage-progress .nex-dashboard-card-heading > strong {
+  color: var(--text);
+  font-size: 22px;
+}
+
+.nex-dashboard-usage-progress > small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nex-dashboard-usage-progress .nex-dashboard-progress-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--border);
+}
+
+.nex-dashboard-usage-progress .nex-dashboard-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7957f5, #ae7bff);
+  transition: width 0.4s ease;
+}
+
+/* Workspace Management */
+
+.nex-dashboard-workspace-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 23px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(124, 92, 255, 0.23);
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 92, 255, 0.10),
+    rgba(124, 92, 255, 0.025)
+  );
+}
+
+.nex-dashboard-workspace-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7553ee, #a47aff);
+  color: #fff;
+  font-size: 23px;
+  box-shadow: 0 7px 18px rgba(124, 92, 255, 0.25);
+}
+
+.nex-dashboard-workspace-preview > div:last-child {
+  min-width: 0;
+}
+
+.nex-dashboard-workspace-preview strong {
+  display: block;
+  margin: 2px 0 7px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard-workspace-preview p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard-workspace-preview small {
+  color: #9678ff;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.nex-dashboard-workspace-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nex-dashboard-workspace-actions button {
+  min-height: 43px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nex-dashboard-workspace-actions button:first-child {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7553ee, #9870ff);
+  color: #fff;
+}
+
+.nex-dashboard-workspace-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(124, 92, 255, 0.17);
+}
+
+.nex-dashboard-workspace-actions button:focus-visible,
+.nex-dashboard-history-footer button:focus-visible {
+  outline: 2px solid #9678ff;
+  outline-offset: 3px;
+}
+
+/* Shared form improvements for new workspace fields */
+
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form label {
+  gap: 9px;
+}
+
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form input,
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form textarea,
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form input:focus,
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form textarea:focus,
+.nex-dashboard-workspace-preview + .nex-dashboard-stack-form select:focus {
+  border-color: #9273ff;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.12);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .nex-dashboard-usage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .nex-dashboard-history-summary {
+    gap: 11px;
+  }
+
+  .nex-dashboard-history-summary > div,
+  .nex-dashboard-usage-card {
+    padding: 16px;
+  }
+
+  .nex-dashboard-history-summary strong,
+  .nex-dashboard-usage-card > strong {
+    font-size: 25px;
+  }
+
+  .nex-dashboard-usage-grid {
+    gap: 11px;
+  }
+
+  .nex-dashboard-history-item {
+    gap: 11px;
+    padding: 16px 2px;
+  }
+
+  .nex-dashboard-history-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+  }
+
+  .nex-dashboard-workspace-preview {
+    padding: 17px;
+    gap: 12px;
+  }
+
+  .nex-dashboard-workspace-symbol {
+    width: 43px;
+    height: 43px;
+  }
+
+  .nex-dashboard-workspace-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nex-dashboard-workspace-actions button {
+    width: 100%;
+  }
+
+  .nex-dashboard-history-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .nex-dashboard-usage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nex-dashboard-history-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nex-dashboard-history-summary > div,
+  .nex-dashboard-usage-card,
+  .nex-dashboard-workspace-actions button,
+  .nex-dashboard-usage-progress .nex-dashboard-progress-track span {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   NEXORA DASHBOARD - PROJECT FORM STYLING
+   New Project Fields + Edit Project Form
+========================================= */
+
+.nex-dashboard .nex-dashboard-stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.nex-dashboard .nex-dashboard-stack-form label,
+.nex-dashboard .nex-project-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nex-dashboard .nex-dashboard-stack-form input,
+.nex-dashboard .nex-dashboard-stack-form select,
+.nex-dashboard .nex-dashboard-stack-form textarea,
+.nex-dashboard .nex-project-edit-form input,
+.nex-dashboard .nex-project-edit-form select,
+.nex-dashboard .nex-project-edit-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nex-dashboard .nex-dashboard-stack-form textarea,
+.nex-dashboard .nex-project-edit-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.nex-dashboard .nex-dashboard-stack-form input:focus,
+.nex-dashboard .nex-dashboard-stack-form select:focus,
+.nex-dashboard .nex-dashboard-stack-form textarea:focus,
+.nex-dashboard .nex-project-edit-form input:focus,
+.nex-dashboard .nex-project-edit-form select:focus,
+.nex-dashboard .nex-project-edit-form textarea:focus {
+  border-color: #7966e8;
+  box-shadow: 0 0 0 3px rgba(121, 102, 232, 0.12);
+}
+
+.nex-dashboard .nex-dashboard-stack-form input::placeholder,
+.nex-dashboard .nex-dashboard-stack-form textarea::placeholder,
+.nex-dashboard .nex-project-edit-form input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.nex-dashboard .nex-dashboard-stack-form select option,
+.nex-dashboard .nex-project-edit-form select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.nex-dashboard .nex-dashboard-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.nex-dashboard .nex-project-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.nex-dashboard .nex-project-edit-form > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nex-dashboard .nex-project-edit-form button,
+.nex-dashboard .nex-dashboard-stack-form button {
+  min-height: 40px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nex-dashboard .nex-project-edit-form button:hover,
+.nex-dashboard .nex-dashboard-stack-form button:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+.nex-dashboard .nex-project-edit-form button:active,
+.nex-dashboard .nex-dashboard-stack-form button:active {
+  transform: translateY(0);
+}
+
+.nex-dashboard .nex-project-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.nex-dashboard .nex-project-action-buttons button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.nex-dashboard .nex-dashboard-delete-btn {
+  color: #dc4545;
+  border: 1px solid rgba(220, 69, 69, 0.22);
+  background: rgba(220, 69, 69, 0.07);
+}
+
+.nex-dashboard .nex-dashboard-delete-btn:hover {
+  background: rgba(220, 69, 69, 0.14);
+}
+
+.nex-dashboard .nex-dashboard-search {
+  width: 100%;
+  max-width: 360px;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.nex-dashboard .nex-dashboard-search:focus {
+  border-color: #7966e8;
+  box-shadow: 0 0 0 3px rgba(121, 102, 232, 0.10);
+}
+
+.nex-dashboard .nex-dashboard-empty {
+  padding: 24px 16px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.nex-dashboard .nex-dashboard-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--border);
+}
+
+.nex-dashboard .nex-dashboard-progress-track > div {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.nex-dashboard .nex-project-progress-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nex-dashboard .nex-project-progress-control input[type="range"] {
+  width: 100%;
+  accent-color: #7966e8;
+  cursor: pointer;
+}
+
+.nex-dashboard .nex-dashboard-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nex-dashboard .nex-dashboard-ai-actions button {
+  min-height: 38px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nex-dashboard .nex-dashboard-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nex-dashboard .nex-dashboard-data-row:last-child {
+  border-bottom: 0;
+}
+
+.nex-dashboard .nex-dashboard-data-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.nex-dashboard .nex-dashboard-data-main p {
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard input:disabled,
+.nex-dashboard select:disabled,
+.nex-dashboard textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Mobile responsive styling */
+@media (max-width: 650px) {
+  .nex-dashboard .nex-dashboard-form-row,
+  .nex-dashboard .nex-project-edit-form > div {
+    grid-template-columns: 1fr;
+  }
+
+  .nex-dashboard .nex-project-edit-form {
+    padding: 13px;
+  }
+
+  .nex-dashboard .nex-dashboard-search {
+    max-width: 100%;
+  }
+
+  .nex-dashboard .nex-project-action-buttons {
+    gap: 7px;
+  }
+
+  .nex-dashboard .nex-dashboard-data-row {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .nex-dashboard .nex-dashboard-stack-form input,
+  .nex-dashboard .nex-dashboard-stack-form select,
+  .nex-dashboard .nex-dashboard-stack-form textarea,
+  .nex-dashboard .nex-project-edit-form input,
+  .nex-dashboard .nex-project-edit-form select,
+  .nex-dashboard .nex-project-edit-form textarea {
+    font-size: 12px;
+    padding: 10px 11px;
+  }
+
+  .nex-dashboard .nex-project-action-buttons button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+
+
+/* ==========================================
+   NEXORA CALENDAR - PREMIUM BUTTON STYLING
+========================================== */
+
+/* Calendar month navigation */
+.nex-dashboard .nex-dashboard-calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.nex-dashboard .nex-dashboard-calendar-controls strong {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nex-dashboard .nex-dashboard-calendar-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-dashboard .nex-dashboard-calendar-controls button:hover {
+  background: #7966e8;
+  color: #fff;
+  border-color: #7966e8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(121, 102, 232, 0.2);
+}
+
+/* Add Event button */
+.nex-dashboard .nex-dashboard-calendar-layout .nex-dashboard-stack-form > button {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: 1px solid #7966e8;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7966e8, #6250ce);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-dashboard .nex-dashboard-calendar-layout .nex-dashboard-stack-form > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(121, 102, 232, 0.24);
+}
+
+/* Upcoming event row */
+.nex-dashboard .nex-dashboard-event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nex-dashboard .nex-dashboard-event-row:last-child {
+  border-bottom: 0;
+}
+
+.nex-dashboard .nex-dashboard-event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nex-dashboard .nex-dashboard-event-info span {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard .nex-dashboard-event-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Edit and Delete buttons */
+.nex-dashboard .nex-dashboard-event-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nex-dashboard .nex-dashboard-event-actions button,
+.nex-dashboard .nex-dashboard-event-edit-form .nex-dashboard-ai-actions button {
+  min-height: 35px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nex-dashboard .nex-dashboard-event-actions button:first-child,
+.nex-dashboard .nex-dashboard-event-edit-form .nex-dashboard-ai-actions button[type="submit"] {
+  background: rgba(121, 102, 232, 0.1);
+  color: #7966e8;
+  border-color: rgba(121, 102, 232, 0.25);
+}
+
+.nex-dashboard .nex-dashboard-event-actions button:first-child:hover,
+.nex-dashboard .nex-dashboard-event-edit-form .nex-dashboard-ai-actions button[type="submit"]:hover {
+  background: #7966e8;
+  color: #fff;
+  border-color: #7966e8;
+}
+
+/* Delete button */
+.nex-dashboard .nex-dashboard-event-actions .nex-dashboard-delete-btn {
+  color: #dc4545;
+  background: rgba(220, 69, 69, 0.07);
+  border-color: rgba(220, 69, 69, 0.2);
+}
+
+.nex-dashboard .nex-dashboard-event-actions .nex-dashboard-delete-btn:hover {
+  color: #fff;
+  background: #dc4545;
+  border-color: #dc4545;
+}
+
+/* Calendar edit form */
+.nex-dashboard .nex-dashboard-event-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.nex-dashboard .nex-dashboard-event-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nex-dashboard .nex-dashboard-event-edit-form input {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.nex-dashboard .nex-dashboard-event-edit-form input:focus {
+  border-color: #7966e8;
+  box-shadow: 0 0 0 3px rgba(121, 102, 232, 0.12);
+}
+
+/* Disabled buttons */
+.nex-dashboard .nex-dashboard-event-actions button:disabled,
+.nex-dashboard .nex-dashboard-event-edit-form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Keyboard accessibility */
+.nex-dashboard .nex-dashboard-calendar-controls button:focus-visible,
+.nex-dashboard .nex-dashboard-event-actions button:focus-visible,
+.nex-dashboard .nex-dashboard-event-edit-form button:focus-visible,
+.nex-dashboard .nex-dashboard-stack-form button:focus-visible {
+  outline: 3px solid rgba(121, 102, 232, 0.3);
+  outline-offset: 3px;
+}
+
+/* Mobile Calendar */
+@media (max-width: 600px) {
+  .nex-dashboard .nex-dashboard-event-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nex-dashboard .nex-dashboard-event-actions {
+    width: 100%;
+  }
+
+  .nex-dashboard .nex-dashboard-event-actions button {
+    flex: 1;
+  }
+
+  .nex-dashboard .nex-dashboard-calendar-controls button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* =====================================
+   NEXORA DASHBOARD - FINAL UI FIXES
+===================================== */
+
+/* Sidebar: prevent bottom content clipping */
+.nex-dashboard-sidebar {
+  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #514873 transparent;
+}
+
+.nex-dashboard-sidebar-bottom {
+  flex-shrink: 0;
+  padding-bottom: 8px;
+}
+
+.nex-dashboard-profile {
+  min-width: 0;
+}
+
+.nex-dashboard-profile > div:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nex-dashboard-profile strong,
+.nex-dashboard-profile small {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Dashboard content: prevent text clipping */
+.nex-dashboard-main {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.nex-dashboard-topbar > * {
+  min-width: 0;
+}
+
+.nex-dashboard-topbar h1,
+.nex-dashboard-topbar p {
+  overflow-wrap: anywhere;
+}
+
+/* Compact action buttons - keep inputs full width */
+.nex-dashboard-form-row button,
+.nex-dashboard-stack-form button,
+.nex-dashboard-workspace-actions button,
+.nex-dashboard-ai-actions button,
+.nex-dashboard-event-actions button,
+.nex-project-action-buttons button,
+.nex-project-management-actions button {
+  width: auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px 13px;
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+/* Keep calendar Add Event button compact */
+.nex-dashboard-calendar-layout
+.nex-dashboard-stack-form > button {
+  width: auto;
+  justify-self: start;
+}
+
+/* Keep form fields full width */
+.nex-dashboard-stack-form input,
+.nex-dashboard-stack-form select,
+.nex-dashboard-stack-form textarea,
+.nex-project-edit-form input,
+.nex-project-edit-form select,
+.nex-project-edit-form textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Responsive sidebar */
+@media (max-height: 650px) and (min-width: 701px) {
+  .nex-dashboard-sidebar {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+
+  .nex-dashboard-brand {
+    margin-bottom: 25px;
+  }
+
+  .nex-dashboard-menu {
+    gap: 3px;
+  }
+
+  .nex-dashboard-menu-item {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .nex-dashboard-profile {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+
+/* Mobile sidebar should not become a tall scrollable panel */
+@media (max-width: 700px) {
+  .nex-dashboard-sidebar {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .nex-dashboard-sidebar-bottom {
+    display: none;
+  }
+
+  .nex-dashboard-form-row button,
+  .nex-dashboard-stack-form button {
+    width: auto;
+  }
+}
+
+/* Final layout correction: keep the dashboard footer self-contained and
+   make every dashboard section (including Settings) reachable on all screens. */
+.nex-dashboard {
+  align-items: stretch;
+  min-height: calc(100vh - 82px);
+  min-height: calc(100svh - 82px);
+}
+
+.nex-dashboard-sidebar {
+  position: sticky;
+  top: 82px;
+  align-self: start;
+  height: calc(100vh - 82px);
+  height: calc(100svh - 82px);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nex-dashboard-menu {
+  flex: 0 0 auto;
+}
+
+.nex-dashboard-sidebar-bottom {
+  margin-top: 24px;
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .nex-dashboard-sidebar {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+
+  .nex-dashboard-brand {
+    margin-bottom: 24px;
+  }
+
+  .nex-dashboard-menu {
+    gap: 3px;
+  }
+
+  .nex-dashboard-menu-item {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+}
+
+@media (max-width: 700px) {
+  .nex-dashboard {
+    min-height: 0;
+  }
+
+  .nex-dashboard-sidebar {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .nex-dashboard-menu {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Final fix: keep the complete dashboard navigation and content in normal
+   document flow so the page footer can never cover lower sidebar items. */
+@media (min-width: 701px) {
+  .nex-dashboard {
+    min-height: calc(100svh - 82px);
+    align-items: stretch;
+  }
+
+  .nex-dashboard-sidebar {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .nex-dashboard-menu {
+    flex: 0 0 auto;
+  }
+
+  .nex-dashboard-sidebar-bottom {
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .nex-dashboard {
+    min-height: 0;
+  }
+
+  .nex-dashboard-sidebar {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .nex-dashboard-menu-item {
+    height: auto;
+    min-height: 40px;
+    margin-top: 0;
+    padding: 10px 12px;
+  }
+
+  .nex-dashboard-main {
+    padding: 28px 16px;
+  }
+
+  .nex-dashboard-footer {
+    position: relative;
+    margin-bottom: 8px;
+  }
+}

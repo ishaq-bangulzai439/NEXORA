@@ -1,0 +1,35 @@
+NEXORA FRONTEND REVIEW - 24 NOVEMBER 2026
+
+SOURCE
+- Based on the latest user-uploaded NEXORA-startup-animation-update (2).zip.
+- Backend/API service files were not modified.
+
+WORK COMPLETED IN THIS PASS
+- Added a shared dark-theme override layer for the public pages, pricing, testimonials, contact, solutions, AI Studio, dashboard, and form surfaces.
+- Improved dark-theme contrast for headings, body text, secondary labels, cards, form controls, dropdowns, and dashboard surfaces.
+- Made theme initialization defensive: only light/dark values are accepted and storage failures do not stop the theme from working in the current session.
+- Added local persistence for dashboard projects, tasks, team members, messages, and calendar events, alongside the settings/workspace/activity data that already persisted.
+- Kept the existing shared secondary-tab navigation behavior and existing route structure.
+
+STATIC VALIDATION
+- ESLint source check: PASS.
+- CSS parsing: PASS, 20/20 CSS files.
+- Local href destination audit: PASS, no missing route destinations found.
+- React Router Link destination audit: PASS, no missing route destinations found.
+- AI Studio tool configuration audit: 14 tool definitions found.
+
+NOT VERIFIED / STILL REQUIRED ON A NORMAL BROWSER ENVIRONMENT
+- Pixel-level visual review of every route in both themes and at mobile/tablet/desktop viewport sizes.
+- Full interactive browser test of every dashboard action and all 14 AI Studio tools.
+- Production Vite build. The uploaded dependency tree has Windows-only Rolldown native files; this Linux environment does not have the Linux native binding, and dependency installation could not complete here.
+
+IMPORTANT FUNCTIONAL LIMITS
+- AI generation, authentication, password reset delivery, payment/subscription processing, and contact-form delivery still need backend/API integration. Existing UI previews and local demo interactions are not represented as live AI or production services.
+
+LOCAL VERIFICATION COMMANDS
+1. npm install
+2. npm run lint
+3. npm run build
+4. npm run dev
+
+Please run these on the target Windows computer. Browser QA should be completed after the app starts successfully.
