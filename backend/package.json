@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+"allowScripts": {
+  "@prisma/engines@7.10.1": true,
+  "esbuild@0.28.2": true,
+  "prisma@7.10.1": true
+},
  "scripts": {
   "dev": "nodemon --exec tsx src/server.js",
   "start": "tsx src/server.js",
