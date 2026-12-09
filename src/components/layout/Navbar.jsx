@@ -1,13 +1,43 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronDown, Orbit, X } from 'lucide-react';
 import './Navbar.css';
 
 const PAGE_TARGET = 'nexora-pages';
 
+function readStoredUser() {
+  try {
+    const raw =
+      localStorage.getItem('nexora-user') ||
+      sessionStorage.getItem('nexora-user');
+
+    if (!raw) return null;
+
+    const user = JSON.parse(raw);
+    return user && typeof user === 'object' ? user : null;
+  } catch {
+    return null;
+  }
+}
+
 function Navbar() {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMobileDropdown, setActiveMobileDropdown] = useState(null);
+  const [currentUser, setCurrentUser] = useState(readStoredUser);
+
+  useEffect(() => {
+    const syncUser = () => setCurrentUser(readStoredUser());
+
+    window.addEventListener('storage', syncUser);
+    window.addEventListener('nexora-auth-changed', syncUser);
+
+    return () => {
+      window.removeEventListener('storage', syncUser);
+      window.removeEventListener('nexora-auth-changed', syncUser);
+    };
+  }, []);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -29,6 +59,27 @@ function Navbar() {
     target: getPageTarget(),
     onClick: closeMenu,
   };
+
+  const handleSignOut = () => {
+    localStorage.removeItem('nexora-token');
+    sessionStorage.removeItem('nexora-token');
+    localStorage.removeItem('nexora-user');
+    sessionStorage.removeItem('nexora-user');
+
+    setCurrentUser(null);
+    closeMenu();
+    window.dispatchEvent(new Event('nexora-auth-changed'));
+    navigate('/', { replace: true });
+  };
+
+  const dashboardPath =
+    currentUser?.role === 'ADMIN' ? '/admin' : '/dashboard';
+
+  const displayName =
+    currentUser?.name ||
+    currentUser?.fullName ||
+    currentUser?.email ||
+    'My Account';
 
   return (
     <header className="navbar">
@@ -73,12 +124,7 @@ function Navbar() {
         <a href="/" target={window.matchMedia('(max-width: 768px)').matches ? '_self' : 'nexora-home'} onClick={closeMenu}>Home</a>
 
         <div className="nav-item">
-          <button
-            className="nav-dropdown-trigger"
-            type="button"
-            onClick={() => toggleDropdown('product')}
-            aria-expanded={activeMobileDropdown === 'product'}
-          >
+          <button className="nav-dropdown-trigger" type="button" onClick={() => toggleDropdown('product')} aria-expanded={activeMobileDropdown === 'product'}>
             Product <ChevronDown size={15} strokeWidth={1.8} />
           </button>
           <div className={`nav-dropdown ${activeMobileDropdown === 'product' ? 'mobile-dropdown-open' : ''}`}>
@@ -89,12 +135,7 @@ function Navbar() {
         </div>
 
         <div className="nav-item">
-          <button
-            className="nav-dropdown-trigger"
-            type="button"
-            onClick={() => toggleDropdown('solutions')}
-            aria-expanded={activeMobileDropdown === 'solutions'}
-          >
+          <button className="nav-dropdown-trigger" type="button" onClick={() => toggleDropdown('solutions')} aria-expanded={activeMobileDropdown === 'solutions'}>
             Solutions <ChevronDown size={15} strokeWidth={1.8} />
           </button>
           <div className={`nav-dropdown ${activeMobileDropdown === 'solutions' ? 'mobile-dropdown-open' : ''}`}>
@@ -106,12 +147,7 @@ function Navbar() {
         </div>
 
         <div className="nav-item">
-          <button
-            className="nav-dropdown-trigger"
-            type="button"
-            onClick={() => toggleDropdown('resources')}
-            aria-expanded={activeMobileDropdown === 'resources'}
-          >
+          <button className="nav-dropdown-trigger" type="button" onClick={() => toggleDropdown('resources')} aria-expanded={activeMobileDropdown === 'resources'}>
             Resources <ChevronDown size={15} strokeWidth={1.8} />
           </button>
           <div className={`nav-dropdown ${activeMobileDropdown === 'resources' ? 'mobile-dropdown-open' : ''}`}>
@@ -125,13 +161,25 @@ function Navbar() {
       </nav>
 
       <div className={`nav-actions ${menuOpen ? 'mobile-actions-open' : ''}`}>
-        <a href="/login" target={getPageTarget()} className="nav-login" onClick={closeMenu}>
-          Log in
-        </a>
-
-        <a href="/signup" target={getPageTarget()} className="nav-signup" onClick={closeMenu}>
-          Get Started
-        </a>
+        {currentUser ? (
+          <>
+            <a href={dashboardPath} target={getPageTarget()} className="nav-login" onClick={closeMenu}>
+              {displayName}
+            </a>
+            <button type="button" className="nav-signup" onClick={handleSignOut}>
+              Sign Out
+            </button>
+          </>
+        ) : (
+          <>
+            <a href="/login" target={getPageTarget()} className="nav-login" onClick={closeMenu}>
+              Log in
+            </a>
+            <a href="/signup" target={getPageTarget()} className="nav-signup" onClick={closeMenu}>
+              Get Started
+            </a>
+          </>
+        )}
       </div>
     </header>
   );
