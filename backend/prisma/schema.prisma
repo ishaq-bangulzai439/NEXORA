@@ -81,6 +81,8 @@ model Project {
   ownerId     String
   name        String
   description String?
+  client      String?
+progress    Int      @default(0)
   status      ProjectStatus @default(PLANNING)
   priority    Priority      @default(MEDIUM)
   dueDate     DateTime?

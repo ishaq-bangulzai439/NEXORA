@@ -4,6 +4,8 @@ import prisma from "../config/prisma.js";
 const projectSchema = z.object({
   name: z.string().trim().min(2).max(100),
   description: z.string().trim().max(2000).optional().nullable(),
+    client: z.string().trim().max(120).optional().nullable(),
+  progress: z.number().int().min(0).max(100).optional(),
   status: z.enum(["PLANNING", "IN_PROGRESS", "COMPLETED", "ON_HOLD"]).optional(),
   priority: z.enum(["LOW", "MEDIUM", "HIGH", "URGENT"]).optional(),
   dueDate: z.string().datetime().optional().nullable(),
