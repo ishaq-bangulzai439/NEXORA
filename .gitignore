@@ -33,7 +33,7 @@ backend/node_modules/
 backend/dist/
 backend/.env
 backend/.env.*
-backend/generated/
+
 
 # Build and temporary files
 build/

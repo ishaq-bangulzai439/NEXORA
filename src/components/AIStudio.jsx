@@ -645,7 +645,7 @@ Now generate the actual website implementation based on the user's idea.
     setPrepared(true);
     setNotice(`${tool.name} request prepared successfully!`);
   };
-
+    
 
   const handleCopyGeneratedPrompt = async () => {
     const copied = await copyText(generatedPrompt);

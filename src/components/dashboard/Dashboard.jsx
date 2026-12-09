@@ -1,50 +1,24 @@
-import { createUniqueId } from '../../utils/id';
 
 import { useEffect, useMemo, useState } from 'react';
+import { createUniqueId } from '../../utils/id';
+import {
+  getProjects,
+  getTasks,
+  createProject,
+  updateProject,
+  deleteProject as deleteProjectApi,
+  createTask,
+  updateTask,
+  deleteTask as deleteTaskApi,
+} from '../../services/api';
 import './Dashboard.css';
 
 const today = new Date();
-
-const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-
-const initialProjects = [
-  {
-    id: 1,
-    name: 'Website Redesign',
-    client: 'Internal',
-    status: 'In Progress',
-    progress: 72,
-    dueDate: '',
-    priority: 'High',
-    description: 'Redesign the company website with a modern, professional and responsive interface.',
-  },
-  {
-    id: 2,
-    name: 'Mobile App UI',
-    client: 'Product Team',
-    status: 'Review',
-    progress: 90,
-    dueDate: '',
-    priority: 'Medium',
-    description: 'Design and review the mobile application user interface.',
-  },
-  {
-    id: 3,
-    name: 'Marketing Campaign',
-    client: 'Growth Team',
-    status: 'Planning',
-    progress: 25,
-    dueDate: '',
-    priority: 'Low',
-    description: 'Plan the upcoming marketing campaign and its content strategy.',
-  },
-];
-
-const initialTasks = [
-  { id: 1, title: 'Review homepage design', project: 'Website Redesign', done: false, due: 'Today' },
-  { id: 2, title: 'Prepare mobile screens', project: 'Mobile App UI', done: true, due: 'Today' },
-  { id: 3, title: 'Finalize campaign content', project: 'Marketing Campaign', done: false, due: 'Tomorrow' },
-];
+const todayString = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, '0'),
+  String(today.getDate()).padStart(2, '0'),
+].join('-');
 
 const initialMembers = [
   { id: 1, name: 'Ishaq', role: 'Workspace Owner', email: 'owner@nexora.demo' },
@@ -89,7 +63,6 @@ function readLocalData(key, fallback) {
     if (!saved) return fallback;
 
     const parsed = JSON.parse(saved);
-
     if (!parsed || typeof parsed !== 'object') return fallback;
 
     return Array.isArray(fallback)
@@ -100,22 +73,68 @@ function readLocalData(key, fallback) {
   }
 }
 
+function unwrapList(result, key) {
+  if (Array.isArray(result)) return result;
+  if (Array.isArray(result?.[key])) return result[key];
+  if (Array.isArray(result?.data?.[key])) return result.data[key];
+  return [];
+}
+
+function unwrapItem(result, key) {
+  return result?.[key] || result?.data?.[key] || result?.data || result;
+}
+
+function normalizeProject(project) {
+  return {
+    ...project,
+    status: {
+      PLANNING: 'Planning',
+      IN_PROGRESS: 'In Progress',
+      ON_HOLD: 'Review',
+      COMPLETED: 'Completed',
+    }[project.status] || project.status || 'Planning',
+    priority: String(project.priority || 'MEDIUM')
+      .toLowerCase()
+      .replace(/^\w/, (c) => c.toUpperCase()),
+    dueDate: project.dueDate ? String(project.dueDate).slice(0, 10) : '',
+    progress: Number(project.progress || 0),
+    client: project.client || 'Internal',
+  };
+}
+
+function normalizeTask(task) {
+  return {
+    ...task,
+    project: task.project?.name || 'General',
+    done: task.status === 'COMPLETED',
+    due: task.dueDate
+      ? new Date(task.dueDate).toLocaleDateString()
+      : 'No due date',
+  };
+}
+
+function projectStatusToApi(status) {
+  return {
+    Planning: 'PLANNING',
+    'In Progress': 'IN_PROGRESS',
+    Review: 'ON_HOLD',
+    Completed: 'COMPLETED',
+  }[status] || 'PLANNING';
+}
+
 function Dashboard() {
   const [activeMenu, setActiveMenu] = useState('Overview');
 
-  const [projects, setProjects] = useState(() =>
-    readLocalData('nexora-dashboard-projects', initialProjects)
-  );
-  const [tasks, setTasks] = useState(() =>
-    readLocalData('nexora-dashboard-tasks', initialTasks)
-  );
+  const [projects, setProjects] = useState([]);
+  const [tasks, setTasks] = useState([]);
+  const [loadingData, setLoadingData] = useState(true);
+
   const [members, setMembers] = useState(() =>
     readLocalData('nexora-dashboard-members', initialMembers)
   );
   const [messages, setMessages] = useState(() =>
     readLocalData('nexora-dashboard-messages', initialMessages)
   );
-
   const [events, setEvents] = useState(() =>
     readLocalData('nexora-dashboard-events', [
       { id: 1, title: 'Homepage design review', date: todayString },
@@ -138,17 +157,20 @@ function Dashboard() {
   const [editProjectPriority, setEditProjectPriority] = useState('Medium');
   const [editProjectDescription, setEditProjectDescription] = useState('');
 
+  // TASK STATES
   const [taskInput, setTaskInput] = useState('');
+
+  // MESSAGE STATES
   const [messageInput, setMessageInput] = useState('');
   const [editingMessageId, setEditingMessageId] = useState(null);
   const [editMessageInput, setEditMessageInput] = useState('');
   const [editedMessageIds, setEditedMessageIds] = useState([]);
 
+  // OTHER STATES
   const [memberEmail, setMemberEmail] = useState('');
   const [eventInput, setEventInput] = useState('');
   const [eventDate, setEventDate] = useState(todayString);
 
-  // Calendar event editing
   const [editingEventId, setEditingEventId] = useState(null);
   const [editEventTitle, setEditEventTitle] = useState('');
   const [editEventDate, setEditEventDate] = useState('');
@@ -165,7 +187,7 @@ function Dashboard() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([
     { id: 1, title: 'Welcome to NEXORA', detail: 'Your workspace is ready.', read: false },
-    { id: 2, title: 'Project update', detail: 'Website Redesign is in progress.', read: false },
+    { id: 2, title: 'Project update', detail: 'Your workspace is ready to use.', read: false },
   ]);
 
   const [settings, setSettings] = useState(() =>
@@ -188,73 +210,68 @@ function Dashboard() {
   const [dateRange, setDateRange] = useState('30');
 
   // SAVE LOCAL DATA
-
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora-dashboard-projects', JSON.stringify(projects));
-    } catch (error) {
-      console.error('Could not save projects:', error);
-    }
-  }, [projects]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('nexora-dashboard-tasks', JSON.stringify(tasks));
-    } catch (error) {
-      console.error('Could not save tasks:', error);
-    }
-  }, [tasks]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('nexora-dashboard-members', JSON.stringify(members));
-    } catch (error) {
-      console.error('Could not save team members:', error);
-    }
+    localStorage.setItem('nexora-dashboard-members', JSON.stringify(members));
   }, [members]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora-dashboard-messages', JSON.stringify(messages));
-    } catch (error) {
-      console.error('Could not save messages:', error);
-    }
+    localStorage.setItem('nexora-dashboard-messages', JSON.stringify(messages));
   }, [messages]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora-dashboard-events', JSON.stringify(events));
-    } catch (error) {
-      console.error('Could not save calendar events:', error);
-    }
+    localStorage.setItem('nexora-dashboard-events', JSON.stringify(events));
   }, [events]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora-dashboard-settings', JSON.stringify(settings));
-    } catch (error) {
-      console.error('Could not save settings:', error);
-    }
+    localStorage.setItem('nexora-dashboard-settings', JSON.stringify(settings));
   }, [settings]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora-workspace-details', JSON.stringify(workspace));
-    } catch (error) {
-      console.error('Could not save workspace:', error);
-    }
+    localStorage.setItem('nexora-workspace-details', JSON.stringify(workspace));
   }, [workspace]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora-activity-history', JSON.stringify(activityHistory));
-    } catch (error) {
-      console.error('Could not save activity history:', error);
-    }
+    localStorage.setItem('nexora-activity-history', JSON.stringify(activityHistory));
   }, [activityHistory]);
 
-  // ACTIVITY HISTORY
+  // LOAD BACKEND PROJECTS AND TASKS
+  useEffect(() => {
+    let isMounted = true;
 
+    async function loadWorkspaceData() {
+      setLoadingData(true);
+
+      try {
+        const [projectResult, taskResult] = await Promise.all([
+          getProjects(),
+          getTasks(),
+        ]);
+
+        if (!isMounted) return;
+
+        const projectData = unwrapList(projectResult, 'projects');
+        const taskData = unwrapList(taskResult, 'tasks');
+
+        setProjects(projectData.map(normalizeProject));
+        setTasks(taskData.map(normalizeTask));
+      } catch (error) {
+        console.error('Could not load projects and tasks:', error);
+        if (isMounted) {
+          alert(error.message || 'Could not load projects and tasks.');
+        }
+      } finally {
+        if (isMounted) setLoadingData(false);
+      }
+    }
+
+    loadWorkspaceData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // ACTIVITY HISTORY
   const logActivity = (action, detail) => {
     const activity = {
       id: createUniqueId(),
@@ -275,7 +292,6 @@ function Dashboard() {
   };
 
   // CALCULATIONS
-
   const completedTasks = tasks.filter((task) => task.done).length;
   const pendingTasks = tasks.length - completedTasks;
   const unreadCount = notifications.filter((item) => !item.read).length;
@@ -302,13 +318,29 @@ function Dashboard() {
     ];
   }, [calendarMonth]);
 
+  const monthLabel = calendarMonth.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
+
+  const eventsForDay = (day) => {
+    if (!day) return [];
+
+    const date = [
+      calendarMonth.getFullYear(),
+      String(calendarMonth.getMonth() + 1).padStart(2, '0'),
+      String(day).padStart(2, '0'),
+    ].join('-');
+
+    return events.filter((event) => event.date === date);
+  };
+
   const changeMenu = (name) => {
     setActiveMenu(name);
     setNotificationsOpen(false);
   };
 
   // PROJECT FUNCTIONS
-
   const resetProjectForm = () => {
     setProjectInput('');
     setProjectClientInput('');
@@ -318,57 +350,48 @@ function Dashboard() {
     setShowProjectForm(false);
   };
 
-  const addProject = (e) => {
+  const addProject = async (e) => {
     e.preventDefault();
-    if (!projectInput.trim()) return;
 
     const name = projectInput.trim();
-    const client = projectClientInput.trim() || 'New workspace project';
+    if (name.length < 2) {
+      alert('Project name must contain at least 2 characters.');
+      return;
+    }
 
-    const newProject = {
-      id: createUniqueId(),
-      name,
-      client,
-      status: 'Planning',
-      progress: 0,
-      dueDate: projectDueDateInput,
-      priority: projectPriorityInput,
-      description: projectDescriptionInput.trim(),
-    };
+    try {
+      const result = await createProject({
+        name,
+        client: projectClientInput.trim() || 'Internal',
+        status: 'PLANNING',
+        progress: 0,
+        priority: projectPriorityInput.toUpperCase(),
+        description: projectDescriptionInput.trim(),
+        dueDate: projectDueDateInput
+          ? new Date(`${projectDueDateInput}T12:00:00`).toISOString()
+          : undefined,
+      });
 
-    setProjects((current) => [...current, newProject]);
+      const createdProject = normalizeProject(
+        unwrapItem(result, 'project')
+      );
 
-    logActivity('Project created', `Created project "${name}".`);
+      if (!createdProject?.id) {
+        throw new Error('Project was created but the API response was invalid.');
+      }
 
-    resetProjectForm();
-  };
-
-  const updateProjectStatus = (id, status) => {
-    const project = projects.find((item) => item.id === id);
-    if (!project || project.status === status) return;
-
-    setProjects((current) =>
-      current.map((item) =>
-        item.id === id ? { ...item, status } : item
-      )
-    );
-
-    logActivity('Project status updated', `${project.name} status changed to ${status}.`);
-  };
-
-  const updateProjectProgress = (id, progress) => {
-    const value = Number(progress);
-
-    setProjects((current) =>
-      current.map((project) =>
-        project.id === id ? { ...project, progress: value } : project
-      )
-    );
+      setProjects((current) => [createdProject, ...current]);
+      logActivity('Project created', `Created project "${name}".`);
+      resetProjectForm();
+    } catch (error) {
+      console.error('Project creation failed:', error);
+      alert(error.message || 'Could not create project.');
+    }
   };
 
   const startEditProject = (project) => {
     setEditingProjectId(project.id);
-    setEditProjectName(project.name);
+    setEditProjectName(project.name || '');
     setEditProjectClient(project.client || '');
     setEditProjectDueDate(project.dueDate || '');
     setEditProjectPriority(project.priority || 'Medium');
@@ -384,108 +407,226 @@ function Dashboard() {
     setEditProjectDescription('');
   };
 
-  const saveProjectEdit = (id) => {
-    if (!editProjectName.trim()) {
-      alert('Please enter a project name.');
+  const saveProjectEdit = async (id) => {
+    const name = editProjectName.trim();
+
+    if (name.length < 2) {
+      alert('Project name must contain at least 2 characters.');
       return;
     }
 
-    const updatedName = editProjectName.trim();
+    try {
+      const result = await updateProject(id, {
+        name,
+        client: editProjectClient.trim() || 'Internal',
+        description: editProjectDescription.trim(),
+        priority: editProjectPriority.toUpperCase(),
+        dueDate: editProjectDueDate
+          ? new Date(`${editProjectDueDate}T12:00:00`).toISOString()
+          : null,
+      });
 
-    setProjects((current) =>
-      current.map((project) =>
-        project.id === id
-          ? {
-              ...project,
-              name: updatedName,
-              client: editProjectClient.trim() || 'Internal',
-              dueDate: editProjectDueDate,
-              priority: editProjectPriority,
-              description: editProjectDescription.trim(),
-            }
-          : project
-      )
-    );
+      const updatedProject = normalizeProject(
+        unwrapItem(result, 'project')
+      );
 
-    logActivity('Project updated', `Updated project "${updatedName}".`);
-    cancelEditProject();
+      setProjects((current) =>
+        current.map((project) =>
+          project.id === id ? { ...project, ...updatedProject } : project
+        )
+      );
+
+      logActivity('Project updated', `Updated project "${name}".`);
+      cancelEditProject();
+    } catch (error) {
+      console.error('Project update failed:', error);
+      alert(error.message || 'Could not update project.');
+    }
   };
 
-  const deleteProject = (id) => {
+  const deleteProject = async (id) => {
     const project = projects.find((item) => item.id === id);
     if (!project) return;
 
-    if (!window.confirm('Are you sure you want to delete this project?')) return;
+    if (!window.confirm(`Delete project "${project.name}"?`)) return;
 
-    setProjects((current) => current.filter((item) => item.id !== id));
+    try {
+      await deleteProjectApi(id);
+      setProjects((current) => current.filter((item) => item.id !== id));
 
-    logActivity('Project deleted', `Deleted project "${project.name}".`);
+      // Tasks belonging to a deleted project may become general tasks
+      setTasks((current) =>
+        current.map((task) =>
+          task.projectId === id
+            ? { ...task, projectId: null, project: 'General' }
+            : task
+        )
+      );
 
-    if (editingProjectId === id) cancelEditProject();
+      logActivity('Project deleted', `Deleted project "${project.name}".`);
+
+      if (editingProjectId === id) cancelEditProject();
+    } catch (error) {
+      console.error('Project deletion failed:', error);
+      alert(error.message || 'Could not delete project.');
+    }
   };
 
-  // TASK FUNCTIONS
+  const updateProjectStatus = async (id, status) => {
+    try {
+      const result = await updateProject(id, {
+        status: projectStatusToApi(status),
+      });
 
-  const addTask = (e) => {
-    e.preventDefault();
-    if (!taskInput.trim()) return;
+      const updated = unwrapItem(result, 'project');
 
-    const title = taskInput.trim();
+      setProjects((current) =>
+        current.map((project) =>
+          project.id === id
+            ? { ...project, ...normalizeProject({ ...project, ...updated, status: updated?.status || projectStatusToApi(status) }) }
+            : project
+        )
+      );
 
-    setTasks((current) => [
-      ...current,
-      {
-        id: createUniqueId(),
-        title,
-        project: 'General',
-        done: false,
-        due: 'No due date',
-      },
-    ]);
-
-    logActivity('Task created', `Created task "${title}".`);
-    setTaskInput('');
+      logActivity('Project status updated', `Changed project status to "${status}".`);
+    } catch (error) {
+      console.error('Project status update failed:', error);
+      alert(error.message || 'Could not update project status.');
+    }
   };
 
-  const toggleTask = (id) => {
-    const task = tasks.find((item) => item.id === id);
-    if (!task) return;
+  const updateProjectProgress = async (id, value) => {
+    const progress = Number(value);
+    const previous = projects.find((item) => item.id === id);
+    if (!previous) return;
 
-    setTasks((current) =>
-      current.map((item) =>
-        item.id === id ? { ...item, done: !item.done } : item
+    setProjects((current) =>
+      current.map((project) =>
+        project.id === id ? { ...project, progress } : project
       )
     );
 
-    logActivity(
-      task.done ? 'Task reopened' : 'Task completed',
-      `${task.title} was ${task.done ? 'reopened' : 'marked as completed'}.`
-    );
+    try {
+      await updateProject(id, { progress });
+    } catch (error) {
+      setProjects((current) =>
+        current.map((project) =>
+          project.id === id ? { ...project, progress: previous.progress } : project
+        )
+      );
+      console.error('Project progress update failed:', error);
+      alert(error.message || 'Could not update project progress.');
+    }
   };
 
-  const deleteTask = (id) => {
+  // TASK FUNCTIONS
+  const addTask = async (e) => {
+    e.preventDefault();
+
+    const title = taskInput.trim();
+
+    if (title.length < 2) {
+      alert('Task title must contain at least 2 characters.');
+      return;
+    }
+
+    try {
+      const result = await createTask({
+        title,
+        status: 'TODO',
+        priority: 'MEDIUM',
+      });
+
+      const createdTask = normalizeTask(unwrapItem(result, 'task'));
+
+      if (!createdTask?.id) {
+        throw new Error('Task was created but the API response was invalid.');
+      }
+
+      setTasks((current) => [createdTask, ...current]);
+      setTaskInput('');
+      logActivity('Task created', `Created task "${title}".`);
+    } catch (error) {
+      console.error('Task creation failed:', error);
+      alert(error.message || 'Could not create task.');
+    }
+  };
+
+  const toggleTask = async (id) => {
     const task = tasks.find((item) => item.id === id);
     if (!task) return;
 
-    setTasks((current) => current.filter((item) => item.id !== id));
-    logActivity('Task deleted', `Deleted task "${task.title}".`);
+    const nextStatus = task.done ? 'TODO' : 'COMPLETED';
+
+    setTasks((current) =>
+      current.map((item) =>
+        item.id === id
+          ? { ...item, done: !task.done, status: nextStatus }
+          : item
+      )
+    );
+
+    try {
+      const result = await updateTask(id, { status: nextStatus });
+      const updated = unwrapItem(result, 'task');
+
+      if (updated?.id) {
+        setTasks((current) =>
+          current.map((item) =>
+            item.id === id ? normalizeTask(updated) : item
+          )
+        );
+      }
+
+      logActivity(
+        'Task updated',
+        `${task.title} marked ${nextStatus === 'COMPLETED' ? 'completed' : 'pending'}.`
+      );
+    } catch (error) {
+      setTasks((current) =>
+        current.map((item) =>
+          item.id === id
+            ? { ...item, done: task.done, status: task.status }
+            : item
+        )
+      );
+      console.error('Task update failed:', error);
+      alert(error.message || 'Could not update task.');
+    }
+  };
+
+  const deleteTask = async (id) => {
+    const task = tasks.find((item) => item.id === id);
+    if (!task) return;
+
+    if (!window.confirm(`Delete task "${task.title}"?`)) return;
+
+    try {
+      await deleteTaskApi(id);
+      setTasks((current) => current.filter((item) => item.id !== id));
+      logActivity('Task deleted', `Deleted task "${task.title}".`);
+    } catch (error) {
+      console.error('Task deletion failed:', error);
+      alert(error.message || 'Could not delete task.');
+    }
   };
 
   // CALENDAR FUNCTIONS
-
   const addEvent = (e) => {
     e.preventDefault();
+
     if (!eventInput.trim() || !eventDate) return;
 
-    const title = eventInput.trim();
+    const newEvent = {
+      id: createUniqueId(),
+      title: eventInput.trim(),
+      date: eventDate,
+    };
 
-    setEvents((current) => [
-      ...current,
-      { id: createUniqueId(), title, date: eventDate },
-    ]);
-
-    logActivity('Calendar event created', `Scheduled "${title}" for ${eventDate}.`);
+    setEvents((current) => [...current, newEvent]);
+    logActivity('Calendar event added', `Added "${newEvent.title}".`);
     setEventInput('');
+    setEventDate(todayString);
   };
 
   const startEditEvent = (event) => {
@@ -501,128 +642,93 @@ function Dashboard() {
   };
 
   const saveEventEdit = (id) => {
-    if (!editEventTitle.trim() || !editEventDate) {
-      alert('Please enter an event title and date.');
-      return;
-    }
-
-    const updatedTitle = editEventTitle.trim();
+    if (!editEventTitle.trim() || !editEventDate) return;
 
     setEvents((current) =>
       current.map((event) =>
         event.id === id
-          ? { ...event, title: updatedTitle, date: editEventDate }
+          ? { ...event, title: editEventTitle.trim(), date: editEventDate }
           : event
       )
     );
 
-    logActivity('Calendar event updated', `Updated "${updatedTitle}" to ${editEventDate}.`);
+    logActivity('Calendar event updated', `Updated "${editEventTitle}".`);
     cancelEditEvent();
   };
 
   const deleteEvent = (id) => {
-    const event = events.find((item) => item.id === id);
-    if (!event) return;
+    if (!window.confirm('Delete this calendar event?')) return;
 
-    if (!window.confirm(`Delete the event "${event.title}"?`)) return;
-
-    setEvents((current) => current.filter((item) => item.id !== id));
-
-    logActivity('Calendar event deleted', `Deleted "${event.title}".`);
-
-    if (editingEventId === id) {
-      cancelEditEvent();
-    }
+    setEvents((current) => current.filter((event) => event.id !== id));
+    logActivity('Calendar event deleted', 'Deleted a calendar event.');
   };
 
   // TEAM FUNCTIONS
-
   const addMember = (e) => {
     e.preventDefault();
 
     const email = memberEmail.trim().toLowerCase();
-    if (!email || !email.includes('@')) return;
+    if (!email) return;
 
     if (members.some((member) => member.email.toLowerCase() === email)) {
-      alert('This email is already a team member!');
+      alert('This member is already in the workspace.');
       return;
     }
+
+    const name = email.split('@')[0];
 
     setMembers((current) => [
       ...current,
       {
         id: createUniqueId(),
-        name: email.split('@')[0],
+        name: name.charAt(0).toUpperCase() + name.slice(1),
         role: 'Invited Member',
         email,
       },
     ]);
 
-    logActivity('Team member added', `Added ${email} to the workspace.`);
     setMemberEmail('');
+    logActivity('Team member added', `Added ${email} to the local workspace.`);
+  };
+
+  const updateMemberRole = (id, role) => {
+    setMembers((current) =>
+      current.map((member) =>
+        member.id === id ? { ...member, role } : member
+      )
+    );
+    logActivity('Team role updated', `Changed a team member role to ${role}.`);
   };
 
   const removeMember = (id) => {
     const member = members.find((item) => item.id === id);
     if (!member) return;
 
-    if (!window.confirm(`Remove ${member.name} from the workspace?`)) return;
+    if (!window.confirm(`Remove ${member.name} from this demo workspace?`)) return;
 
     setMembers((current) => current.filter((item) => item.id !== id));
-    logActivity('Team member removed', `Removed ${member.name} from the workspace.`);
-  };
-
-  const updateMemberRole = (id, role) => {
-    const member = members.find((item) => item.id === id);
-    if (!member || member.role === role) return;
-
-    setMembers((current) =>
-      current.map((item) =>
-        item.id === id ? { ...item, role } : item
-      )
-    );
-
-    logActivity('Team role updated', `Changed ${member.name}'s role to ${role}.`);
+    logActivity('Team member removed', `Removed ${member.email}.`);
   };
 
   // MESSAGE FUNCTIONS
-
   const sendMessage = (e) => {
     e.preventDefault();
+
     if (!messageInput.trim()) return;
 
-    const text = messageInput.trim();
+    const message = {
+      id: createUniqueId(),
+      sender: 'You',
+      text: messageInput.trim(),
+      time: new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    };
 
-    setMessages((current) => [
-      ...current,
-      {
-        id: createUniqueId(),
-        sender: 'You',
-        text,
-        time: new Date().toLocaleTimeString([], {
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
-      },
-    ]);
-
-    logActivity('Message created', 'You added a new workspace message.');
+    setMessages((current) => [...current, message]);
     setMessageInput('');
-  };
-
-  const deleteMessage = (id) => {
-    const message = messages.find((item) => item.id === id);
-    if (!message) return;
-
-    setMessages((current) => current.filter((item) => item.id !== id));
-    setEditedMessageIds((current) => current.filter((messageId) => messageId !== id));
-
-    if (editingMessageId === id) {
-      setEditingMessageId(null);
-      setEditMessageInput('');
-    }
-
-    logActivity('Message deleted', `Deleted a message from ${message.sender}.`);
+    logActivity('Message sent', 'Added a message to the local demo conversation.');
   };
 
   const startEditMessage = (message) => {
@@ -650,39 +756,63 @@ function Dashboard() {
       current.includes(id) ? current : [...current, id]
     );
 
-    logActivity('Message edited', 'You edited a workspace message.');
+    logActivity('Message edited', 'Edited a workspace demo message.');
     cancelEditMessage();
   };
 
+  const deleteMessage = (id) => {
+    setMessages((current) => current.filter((message) => message.id !== id));
+    logActivity('Message deleted', 'Deleted a workspace demo message.');
+  };
+
   // AI STUDIO DEMO
+  const runAI = (e) => {
+    e.preventDefault();
+
+    const prompt = aiPrompt.trim();
+    if (!prompt) return;
+
+    setAiResponse(
+      `This is a sample NEXORA AI Studio response.\n\nYour request: "${prompt}"\n\nSuggested next steps:\n1. Define the objective and expected outcome.\n2. Break the work into smaller tasks.\n3. Set priorities and deadlines.\n4. Review progress regularly.\n\nNote: This is a frontend demonstration. No real AI provider is connected yet.`
+    );
+
+    setAiDemoRuns((current) => current + 1);
+    setCopied(false);
+    logActivity('AI Studio demo used', 'Generated a sample AI response.');
+  };
 
   const handleCopyResponse = async () => {
-    if (!aiResponse) return;
-
     try {
       await navigator.clipboard.writeText(aiResponse);
       setCopied(true);
     } catch {
-      alert('Copy failed. Please try again.');
+      alert('Could not copy the response. Please copy it manually.');
     }
   };
 
-  const runAI = (e) => {
+  // WORKSPACE FUNCTIONS
+  const saveWorkspace = (e) => {
     e.preventDefault();
-    if (!aiPrompt.trim()) return;
 
-    setAiResponse(
-      `Demo response for: "${aiPrompt.trim()}". Try breaking this work into clear steps, setting priorities and assigning realistic deadlines. Connect an AI service in the backend phase to generate real AI responses.`
-    );
+    const updated = {
+      name: workspaceNameInput.trim(),
+      description: workspaceDescriptionInput.trim(),
+      timezone: workspaceTimezoneInput,
+    };
 
-    setAiDemoRuns((current) => current + 1);
-    logActivity('AI Studio demo used', 'Generated a sample AI Studio response.');
-    setAiPrompt('');
-    setCopied(false);
+    setWorkspace(updated);
+    setWorkspaceSaved(true);
+    logActivity('Workspace updated', 'Updated workspace details.');
   };
 
-  // NOTIFICATIONS
+  const resetWorkspaceForm = () => {
+    setWorkspaceNameInput(workspace.name);
+    setWorkspaceDescriptionInput(workspace.description);
+    setWorkspaceTimezoneInput(workspace.timezone);
+    setWorkspaceSaved(false);
+  };
 
+  // NOTIFICATION FUNCTIONS
   const markAllRead = () => {
     setNotifications((current) =>
       current.map((item) => ({ ...item, read: true }))
@@ -697,132 +827,99 @@ function Dashboard() {
     );
   };
 
-  // WORKSPACE MANAGEMENT
-
-  const saveWorkspace = (e) => {
-    e.preventDefault();
-
-    if (!workspaceNameInput.trim()) {
-      alert('Please enter a workspace name.');
-      return;
-    }
-
-    const updatedWorkspace = {
-      name: workspaceNameInput.trim(),
-      description: workspaceDescriptionInput.trim(),
-      timezone: workspaceTimezoneInput,
-    };
-
-    setWorkspace(updatedWorkspace);
-    setWorkspaceSaved(true);
-
-    logActivity('Workspace updated', `Updated workspace details for "${updatedWorkspace.name}".`);
-
-    setTimeout(() => setWorkspaceSaved(false), 2500);
-  };
-
-  const resetWorkspaceForm = () => {
-    setWorkspaceNameInput(workspace.name);
-    setWorkspaceDescriptionInput(workspace.description);
-    setWorkspaceTimezoneInput(workspace.timezone);
-  };
-
-  // CALENDAR HELPERS
-
-  const monthLabel = calendarMonth.toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-  });
-
-  const eventsForDay = (day) => {
-    if (!day) return [];
-
-    const date = `${calendarMonth.getFullYear()}-${String(calendarMonth.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
-    return events.filter((event) => event.date === date);
-  };
-
   // OVERVIEW
-
   const renderOverview = () => (
-    <>
-      <div className="nex-dashboard-stats">
-        {[
-          { label: 'Total Projects', value: projects.length, icon: '◈', note: 'In your workspace' },
-          { label: 'Active Projects', value: activeProjects, icon: '↗', note: 'Currently moving' },
-          { label: 'Completed Tasks', value: completedTasks, icon: '✓', note: `${pendingTasks} tasks remaining` },
-          { label: 'Team Members', value: members.length, icon: '♧', note: 'Workspace members' },
-        ].map((stat) => (
-          <article className="nex-dashboard-stat-card" key={stat.label}>
-            <div className="nex-dashboard-stat-top">
-              <span>{stat.label}</span>
-              <span className="nex-dashboard-stat-icon">{stat.icon}</span>
+    <div className="nex-dashboard-overview">
+      <div className="nex-dashboard-stats-grid">
+        <article className="nex-dashboard-stat-card">
+          <span>◈</span>
+          <small>Total Projects</small>
+          <strong>{projects.length}</strong>
+          <p>{activeProjects} currently in progress</p>
+        </article>
+
+        <article className="nex-dashboard-stat-card">
+          <span>✓</span>
+          <small>Total Tasks</small>
+          <strong>{tasks.length}</strong>
+          <p>{pendingTasks} tasks pending</p>
+        </article>
+
+        <article className="nex-dashboard-stat-card">
+          <span>♧</span>
+          <small>Team Members</small>
+          <strong>{members.length}</strong>
+          <p>Workspace members</p>
+        </article>
+
+        <article className="nex-dashboard-stat-card">
+          <span>▣</span>
+          <small>Completed Tasks</small>
+          <strong>{completedTasks}</strong>
+          <p>{tasks.length ? Math.round(completedTasks / tasks.length * 100) : 0}% completion rate</p>
+        </article>
+      </div>
+
+      <div className="nex-dashboard-card nex-dashboard-full-card">
+        <div className="nex-dashboard-card-heading">
+          <div>
+            <h3>Recent Projects</h3>
+            <p>Your latest workspace projects.</p>
+          </div>
+          <button type="button" onClick={() => changeMenu('Projects')}>View Projects</button>
+        </div>
+
+        {projects.slice(0, 5).map((project) => (
+          <article className="nex-dashboard-data-row" key={project.id}>
+            <div className="nex-dashboard-data-main">
+              <strong>{project.name}</strong>
+              <small>{project.client} · {project.status}</small>
+              <div className="nex-dashboard-progress-track">
+                <span style={{ width: `${project.progress}%` }} />
+              </div>
+              <small>{project.progress}% complete</small>
             </div>
-            <strong>{stat.value}</strong>
-            <small>{stat.note}</small>
           </article>
         ))}
+
+        {!projects.length && (
+          <p className="nex-dashboard-empty">No projects yet. Create your first project.</p>
+        )}
       </div>
 
-      <div className="nex-dashboard-content">
-        <article className="nex-dashboard-card">
-          <div className="nex-dashboard-card-heading">
-            <div>
-              <h3>Project Progress</h3>
-              <p>Progress across your projects</p>
-            </div>
-            <span>{projects.length} projects</span>
+      <div className="nex-dashboard-card nex-dashboard-full-card">
+        <div className="nex-dashboard-card-heading">
+          <div>
+            <h3>Recent Tasks</h3>
+            <p>Your latest tasks and their completion status.</p>
           </div>
+          <button type="button" onClick={() => changeMenu('Tasks')}>View Tasks</button>
+        </div>
 
-          <div className="nex-dashboard-project-progress-list">
-            {projects.slice(0, 5).map((project) => (
-              <div className="nex-dashboard-project-progress" key={project.id}>
-                <div className="nex-dashboard-project-progress-info">
-                  <strong>{project.name}</strong>
-                  <span>{project.progress}%</span>
-                </div>
-                <div className="nex-dashboard-progress-track">
-                  <span style={{ width: `${project.progress}%` }} />
-                </div>
-              </div>
-            ))}
+        {tasks.slice(0, 5).map((task) => (
+          <article className="nex-dashboard-task-row" key={task.id}>
+            <label>
+              <input
+                type="checkbox"
+                checked={task.done}
+                onChange={() => toggleTask(task.id)}
+              />
+              <span className={task.done ? 'is-complete' : ''}>
+                <strong>{task.title}</strong>
+                <small>{task.project} · {task.due}</small>
+              </span>
+            </label>
+          </article>
+        ))}
 
-            {projects.length === 0 && <p>No projects yet. Add your first project.</p>}
-          </div>
-        </article>
-
-        <article className="nex-dashboard-card">
-          <div className="nex-dashboard-card-heading">
-            <div>
-              <h3>Recent Activity</h3>
-              <p>Latest workspace updates</p>
-            </div>
-            <span>LOCAL HISTORY</span>
-          </div>
-
-          <div className="nex-dashboard-activity">
-            {activityHistory.slice(0, 4).map((item) => (
-              <div className="nex-dashboard-activity-item" key={item.id}>
-                <span className="nex-dashboard-activity-icon">✦</span>
-                <div>
-                  <strong>{item.action}</strong>
-                  <p>{item.detail}</p>
-                  <small>{new Date(item.date).toLocaleString()}</small>
-                </div>
-              </div>
-            ))}
-
-            {activityHistory.length === 0 && (
-              <p>No activity yet. Your workspace actions will appear here.</p>
-            )}
-          </div>
-        </article>
+        {!tasks.length && (
+          <p className="nex-dashboard-empty">No tasks yet.</p>
+        )}
       </div>
-    </>
+    </div>
   );
 
   // PROJECTS
-
   const renderProjects = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -837,8 +934,7 @@ function Dashboard() {
         className="nex-dashboard-form-row"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!projectInput.trim()) return;
-          setShowProjectForm(true);
+          if (projectInput.trim()) setShowProjectForm(true);
         }}
       >
         <input
@@ -865,67 +961,43 @@ function Dashboard() {
           }}
         >
           <div>
-            <h3 style={{ margin: '0 0 6px' }}>New Project Details</h3>
-            <p style={{ margin: 0, color: 'var(--muted)', fontSize: '13px' }}>
-              Add the deadline, priority and important project information.
-            </p>
+            <h3>New Project Details</h3>
+            <p>Add the deadline, priority and important project information.</p>
           </div>
 
           <label>
             Project Name *
-            <input
-              value={projectInput}
-              onChange={(e) => setProjectInput(e.target.value)}
-              placeholder="Enter project name"
-              required
-            />
+            <input value={projectInput} onChange={(e) => setProjectInput(e.target.value)} required />
           </label>
 
           <label>
             Client / Team
-            <input
-              value={projectClientInput}
-              onChange={(e) => setProjectClientInput(e.target.value)}
-              placeholder="Enter client or team name"
-            />
+            <input value={projectClientInput} onChange={(e) => setProjectClientInput(e.target.value)} placeholder="Client or team name" />
           </label>
 
           <label>
             Due Date
-            <input
-              type="date"
-              value={projectDueDateInput}
-              onChange={(e) => setProjectDueDateInput(e.target.value)}
-            />
+            <input type="date" value={projectDueDateInput} onChange={(e) => setProjectDueDateInput(e.target.value)} />
           </label>
 
           <label>
             Priority
-            <select
-              value={projectPriorityInput}
-              onChange={(e) => setProjectPriorityInput(e.target.value)}
-            >
+            <select value={projectPriorityInput} onChange={(e) => setProjectPriorityInput(e.target.value)}>
               <option value="Low">Low</option>
               <option value="Medium">Medium</option>
               <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
             </select>
           </label>
 
           <label>
-            Project Description / Details
-            <textarea
-              rows="4"
-              value={projectDescriptionInput}
-              onChange={(e) => setProjectDescriptionInput(e.target.value)}
-              placeholder="Describe project goals, requirements and important details..."
-            />
+            Project Description
+            <textarea rows="4" value={projectDescriptionInput} onChange={(e) => setProjectDescriptionInput(e.target.value)} />
           </label>
 
           <div className="nex-dashboard-ai-actions">
             <button type="submit">Create Project</button>
-            <button type="button" onClick={resetProjectForm}>
-              Cancel
-            </button>
+            <button type="button" onClick={resetProjectForm}>Cancel</button>
           </div>
         </form>
       )}
@@ -934,7 +1006,7 @@ function Dashboard() {
         className="nex-dashboard-search"
         value={projectSearch}
         onChange={(e) => setProjectSearch(e.target.value)}
-        placeholder="Search projects by name, client or description..."
+        placeholder="Search projects..."
         aria-label="Search projects"
       />
 
@@ -946,6 +1018,7 @@ function Dashboard() {
             Low: { color: '#16845b', background: '#e6f7ef' },
             Medium: { color: '#a66a12', background: '#fff3d9' },
             High: { color: '#d34b55', background: '#ffeaec' },
+            Urgent: { color: '#b42318', background: '#fee4e2' },
           }[priority] || { color: '#a66a12', background: '#fff3d9' };
 
           return (
@@ -953,118 +1026,60 @@ function Dashboard() {
               <div className="nex-dashboard-data-main">
                 {editingProjectId === project.id ? (
                   <div className="nex-project-edit-form">
-                    <input
-                      value={editProjectName}
-                      onChange={(e) => setEditProjectName(e.target.value)}
-                      placeholder="Project name"
-                      aria-label="Edit project name"
-                    />
-
-                    <input
-                      value={editProjectClient}
-                      onChange={(e) => setEditProjectClient(e.target.value)}
-                      placeholder="Client name"
-                      aria-label="Edit client name"
-                    />
+                    <input value={editProjectName} onChange={(e) => setEditProjectName(e.target.value)} placeholder="Project name" />
+                    <input value={editProjectClient} onChange={(e) => setEditProjectClient(e.target.value)} placeholder="Client name" />
 
                     <label>
                       Due Date
-                      <input
-                        type="date"
-                        value={editProjectDueDate}
-                        onChange={(e) => setEditProjectDueDate(e.target.value)}
-                      />
+                      <input type="date" value={editProjectDueDate} onChange={(e) => setEditProjectDueDate(e.target.value)} />
                     </label>
 
                     <label>
                       Priority
-                      <select
-                        value={editProjectPriority}
-                        onChange={(e) => setEditProjectPriority(e.target.value)}
-                      >
+                      <select value={editProjectPriority} onChange={(e) => setEditProjectPriority(e.target.value)}>
                         <option value="Low">Low</option>
                         <option value="Medium">Medium</option>
                         <option value="High">High</option>
+                        <option value="Urgent">Urgent</option>
                       </select>
                     </label>
 
                     <label>
-                      Project Description / Details
-                      <textarea
-                        rows="4"
-                        value={editProjectDescription}
-                        onChange={(e) => setEditProjectDescription(e.target.value)}
-                        placeholder="Write project details..."
-                      />
+                      Description
+                      <textarea rows="4" value={editProjectDescription} onChange={(e) => setEditProjectDescription(e.target.value)} />
                     </label>
 
                     <div className="nex-project-action-buttons">
-                      <button type="button" onClick={() => saveProjectEdit(project.id)}>
-                        Save Changes
-                      </button>
-                      <button type="button" onClick={cancelEditProject}>
-                        Cancel
-                      </button>
+                      <button type="button" onClick={() => saveProjectEdit(project.id)}>Save Changes</button>
+                      <button type="button" onClick={cancelEditProject}>Cancel</button>
                     </div>
                   </div>
                 ) : (
                   <>
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: '12px',
-                        flexWrap: 'wrap',
-                      }}
-                    >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                       <strong>{project.name}</strong>
-
-                      <span
-                        style={{
-                          color: priorityStyle.color,
-                          background: priorityStyle.background,
-                          padding: '5px 11px',
-                          borderRadius: '20px',
-                          fontSize: '12px',
-                          fontWeight: 700,
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
+                      <span style={{
+                        color: priorityStyle.color,
+                        background: priorityStyle.background,
+                        padding: '5px 11px',
+                        borderRadius: '20px',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                      }}>
                         {priority} Priority
                       </span>
                     </div>
 
                     <small>{project.client || 'Internal'}</small>
-
-                    <p
-                      style={{
-                        margin: '10px 0',
-                        color: 'var(--muted)',
-                        fontSize: '13px',
-                        lineHeight: 1.6,
-                      }}
-                    >
+                    <p style={{ margin: '10px 0', color: 'var(--muted)', fontSize: '13px', lineHeight: 1.6 }}>
                       {project.description || 'No project description added yet.'}
                     </p>
 
-                    <div
-                      style={{
-                        display: 'flex',
-                        gap: '16px',
-                        flexWrap: 'wrap',
-                        marginBottom: '12px',
-                        fontSize: '13px',
-                        color: 'var(--muted)',
-                      }}
-                    >
-                      <span>
-                        <strong>Due Date:</strong>{' '}
-                        {project.dueDate
-                          ? new Date(`${project.dueDate}T00:00:00`).toLocaleDateString()
-                          : 'Not set'}
-                      </span>
-                    </div>
+                    <small>
+                      Due Date: {project.dueDate
+                        ? new Date(`${project.dueDate}T00:00:00`).toLocaleDateString()
+                        : 'Not set'}
+                    </small>
                   </>
                 )}
 
@@ -1073,9 +1088,7 @@ function Dashboard() {
                 </div>
 
                 <div className="nex-project-progress-control">
-                  <label>
-                    Progress: <strong>{project.progress}%</strong>
-                  </label>
+                  <label>Progress: <strong>{project.progress}%</strong></label>
                   <input
                     type="range"
                     min="0"
@@ -1100,27 +1113,14 @@ function Dashboard() {
                   <option value="Completed">Completed</option>
                 </select>
 
-                <button
-                  type="button"
-                  onClick={() => startEditProject(project)}
-                  disabled={editingProjectId !== null && editingProjectId !== project.id}
-                >
-                  Edit
-                </button>
-
-                <button
-                  type="button"
-                  className="nex-dashboard-delete-btn"
-                  onClick={() => deleteProject(project.id)}
-                >
-                  Delete
-                </button>
+                <button type="button" onClick={() => startEditProject(project)} disabled={editingProjectId !== null && editingProjectId !== project.id}>Edit</button>
+                <button type="button" className="nex-dashboard-delete-btn" onClick={() => deleteProject(project.id)}>Delete</button>
               </div>
             </article>
           );
         })}
 
-        {filteredProjects.length === 0 && (
+        {!filteredProjects.length && (
           <p className="nex-dashboard-empty">No matching projects found.</p>
         )}
       </div>
@@ -1128,7 +1128,6 @@ function Dashboard() {
   );
 
   // TASKS
-
   const renderTasks = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -1145,6 +1144,7 @@ function Dashboard() {
           onChange={(e) => setTaskInput(e.target.value)}
           placeholder="Write a task..."
           aria-label="New task"
+          required
         />
         <button type="submit">Add Task</button>
       </form>
@@ -1160,24 +1160,20 @@ function Dashboard() {
               </span>
             </label>
 
-            <button
-              type="button"
-              className="nex-dashboard-delete-btn"
-              onClick={() => deleteTask(task.id)}
-              aria-label={`Delete ${task.title}`}
-            >
+            <button type="button" className="nex-dashboard-delete-btn" onClick={() => deleteTask(task.id)}>
               Delete
             </button>
           </article>
         ))}
 
-        {tasks.length === 0 && <p className="nex-dashboard-empty">No tasks yet. Add your first task.</p>}
+        {!tasks.length && (
+          <p className="nex-dashboard-empty">No tasks yet. Add your first task.</p>
+        )}
       </div>
     </div>
   );
 
   // CALENDAR
-
   const renderCalendar = () => (
     <div className="nex-dashboard-calendar-layout">
       <section className="nex-dashboard-card">
@@ -1189,21 +1185,9 @@ function Dashboard() {
         </div>
 
         <div className="nex-dashboard-calendar-controls">
-          <button
-            type="button"
-            onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}
-            aria-label="Previous month"
-          >
-            ←
-          </button>
+          <button type="button" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}>←</button>
           <strong>{monthLabel}</strong>
-          <button
-            type="button"
-            onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}
-            aria-label="Next month"
-          >
-            →
-          </button>
+          <button type="button" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}>→</button>
         </div>
 
         <div className="nex-dashboard-calendar-grid">
@@ -1213,7 +1197,6 @@ function Dashboard() {
 
           {calendarDays.map((day, index) => {
             const dayEvents = eventsForDay(day);
-
             const isToday =
               day === today.getDate() &&
               calendarMonth.getMonth() === today.getMonth() &&
@@ -1260,40 +1243,21 @@ function Dashboard() {
           {events.slice().sort((a, b) => a.date.localeCompare(b.date)).map((event) => (
             <div className="nex-dashboard-event-row" key={event.id}>
               {editingEventId === event.id ? (
-                <form
-                  className="nex-dashboard-event-edit-form"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    saveEventEdit(event.id);
-                  }}
-                >
+                <form className="nex-dashboard-event-edit-form" onSubmit={(e) => {
+                  e.preventDefault();
+                  saveEventEdit(event.id);
+                }}>
                   <label>
                     Event title
-                    <input
-                      value={editEventTitle}
-                      onChange={(e) => setEditEventTitle(e.target.value)}
-                      placeholder="Event title"
-                      required
-                    />
+                    <input value={editEventTitle} onChange={(e) => setEditEventTitle(e.target.value)} required />
                   </label>
-
                   <label>
                     Event date
-                    <input
-                      type="date"
-                      value={editEventDate}
-                      onChange={(e) => setEditEventDate(e.target.value)}
-                      required
-                    />
+                    <input type="date" value={editEventDate} onChange={(e) => setEditEventDate(e.target.value)} required />
                   </label>
-
                   <div className="nex-dashboard-ai-actions">
-                    <button type="submit" disabled={!editEventTitle.trim() || !editEventDate}>
-                      Save Changes
-                    </button>
-                    <button type="button" onClick={cancelEditEvent}>
-                      Cancel
-                    </button>
+                    <button type="submit">Save Changes</button>
+                    <button type="button" onClick={cancelEditEvent}>Cancel</button>
                   </div>
                 </form>
               ) : (
@@ -1302,37 +1266,22 @@ function Dashboard() {
                     <span>{event.title}</span>
                     <small>{event.date}</small>
                   </div>
-
                   <div className="nex-dashboard-event-actions">
-                    <button
-                      type="button"
-                      onClick={() => startEditEvent(event)}
-                      disabled={editingEventId !== null}
-                    >
-                      Edit
-                    </button>
-
-                    <button
-                      type="button"
-                      className="nex-dashboard-delete-btn"
-                      onClick={() => deleteEvent(event.id)}
-                    >
-                      Delete
-                    </button>
+                    <button type="button" onClick={() => startEditEvent(event)} disabled={editingEventId !== null}>Edit</button>
+                    <button type="button" className="nex-dashboard-delete-btn" onClick={() => deleteEvent(event.id)}>Delete</button>
                   </div>
                 </>
               )}
             </div>
           ))}
 
-          {events.length === 0 && <p>No events scheduled yet.</p>}
+          {!events.length && <p>No events scheduled yet.</p>}
         </div>
       </section>
     </div>
   );
 
   // TEAM
-
   const renderTeam = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -1344,14 +1293,7 @@ function Dashboard() {
       </div>
 
       <form className="nex-dashboard-form-row" onSubmit={addMember}>
-        <input
-          type="email"
-          value={memberEmail}
-          onChange={(e) => setMemberEmail(e.target.value)}
-          placeholder="Enter email address to invite..."
-          aria-label="Member email"
-          required
-        />
+        <input type="email" value={memberEmail} onChange={(e) => setMemberEmail(e.target.value)} placeholder="Enter email address to invite..." required />
         <button type="submit">Add Member</button>
       </form>
 
@@ -1365,12 +1307,7 @@ function Dashboard() {
             </div>
 
             <div className="nex-dashboard-member-actions">
-              <select
-                className="nex-dashboard-role-select"
-                value={member.role}
-                onChange={(e) => updateMemberRole(member.id, e.target.value)}
-                aria-label={`Change role for ${member.name}`}
-              >
+              <select className="nex-dashboard-role-select" value={member.role} onChange={(e) => updateMemberRole(member.id, e.target.value)}>
                 <option value="Workspace Owner">Workspace Owner</option>
                 <option value="Designer">Designer</option>
                 <option value="Developer">Developer</option>
@@ -1379,21 +1316,17 @@ function Dashboard() {
                 <option value="Editor">Editor</option>
                 <option value="Admin">Admin</option>
               </select>
-
-              <button type="button" className="nex-dashboard-delete-btn" onClick={() => removeMember(member.id)}>
-                Remove
-              </button>
+              <button type="button" className="nex-dashboard-delete-btn" onClick={() => removeMember(member.id)}>Remove</button>
             </div>
           </article>
         ))}
 
-        {members.length === 0 && <p className="nex-dashboard-empty">No team members yet.</p>}
+        {!members.length && <p className="nex-dashboard-empty">No team members yet.</p>}
       </div>
     </div>
   );
 
   // MESSAGES
-
   const renderMessages = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -1411,13 +1344,7 @@ function Dashboard() {
 
             {editingMessageId === message.id ? (
               <div className="nex-dashboard-edit-message">
-                <textarea
-                  value={editMessageInput}
-                  onChange={(e) => setEditMessageInput(e.target.value)}
-                  rows="3"
-                  aria-label="Edit your message"
-                  autoFocus
-                />
+                <textarea value={editMessageInput} onChange={(e) => setEditMessageInput(e.target.value)} rows="3" />
                 <div className="nex-dashboard-ai-actions">
                   <button type="button" onClick={() => saveEditedMessage(message.id)} disabled={!editMessageInput.trim()}>Save</button>
                   <button type="button" onClick={cancelEditMessage}>Cancel</button>
@@ -1441,25 +1368,22 @@ function Dashboard() {
             )}
 
             {message.sender !== 'You' && (
-              <button type="button" className="nex-dashboard-delete-btn" onClick={() => deleteMessage(message.id)}>
-                Delete
-              </button>
+              <button type="button" className="nex-dashboard-delete-btn" onClick={() => deleteMessage(message.id)}>Delete</button>
             )}
           </div>
         ))}
 
-        {messages.length === 0 && <p>No messages yet.</p>}
+        {!messages.length && <p>No messages yet.</p>}
       </div>
 
       <form className="nex-dashboard-form-row" onSubmit={sendMessage}>
-        <input value={messageInput} onChange={(e) => setMessageInput(e.target.value)} placeholder="Write a message..." aria-label="Write a message" />
+        <input value={messageInput} onChange={(e) => setMessageInput(e.target.value)} placeholder="Write a message..." />
         <button type="submit">Send</button>
       </form>
     </div>
   );
 
   // AI STUDIO
-
   const renderAIStudio = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card nex-dashboard-ai">
       <div className="nex-dashboard-card-heading">
@@ -1473,13 +1397,7 @@ function Dashboard() {
       <form className="nex-dashboard-stack-form" onSubmit={runAI}>
         <label>
           What would you like help with?
-          <textarea
-            value={aiPrompt}
-            onChange={(e) => setAiPrompt(e.target.value)}
-            placeholder="Example: Help me plan a website redesign project..."
-            rows="5"
-            required
-          />
+          <textarea value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} placeholder="Example: Help me plan a website redesign project..." rows="5" required />
         </label>
         <button type="submit">Generate Demo Response</button>
       </form>
@@ -1487,14 +1405,10 @@ function Dashboard() {
       {aiResponse && (
         <div className="nex-dashboard-ai-response">
           <strong>Sample response</strong>
-          <p>{aiResponse}</p>
+          <p style={{ whiteSpace: 'pre-line' }}>{aiResponse}</p>
           <div className="nex-dashboard-ai-actions">
-            <button type="button" className="nex-ai-copy-btn" onClick={handleCopyResponse}>
-              {copied ? 'Copied! ✓' : 'Copy Response'}
-            </button>
-            <button type="button" className="nex-ai-clear-btn" onClick={() => { setAiResponse(''); setCopied(false); }}>
-              Clear Response
-            </button>
+            <button type="button" className="nex-ai-copy-btn" onClick={handleCopyResponse}>{copied ? 'Copied! ✓' : 'Copy Response'}</button>
+            <button type="button" className="nex-ai-clear-btn" onClick={() => { setAiResponse(''); setCopied(false); }}>Clear Response</button>
           </div>
         </div>
       )}
@@ -1506,7 +1420,6 @@ function Dashboard() {
   );
 
   // ACTIVITY HISTORY
-
   const renderActivityHistory = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -1523,11 +1436,7 @@ function Dashboard() {
           <span>Recorded activities</span>
         </div>
         <div>
-          <strong>{activityHistory.filter((item) => {
-            const date = new Date(item.date);
-            const now = new Date();
-            return date.toDateString() === now.toDateString();
-          }).length}</strong>
+          <strong>{activityHistory.filter((item) => new Date(item.date).toDateString() === new Date().toDateString()).length}</strong>
           <span>Activities today</span>
         </div>
       </div>
@@ -1539,17 +1448,12 @@ function Dashboard() {
             <div>
               <strong>{item.action}</strong>
               <p>{item.detail}</p>
-              <small>
-                {new Date(item.date).toLocaleString([], {
-                  dateStyle: 'medium',
-                  timeStyle: 'short',
-                })}
-              </small>
+              <small>{new Date(item.date).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</small>
             </div>
           </article>
         ))}
 
-        {activityHistory.length === 0 && (
+        {!activityHistory.length && (
           <div className="nex-dashboard-empty-state">
             <span>◷</span>
             <h4>No activity recorded yet</h4>
@@ -1560,9 +1464,7 @@ function Dashboard() {
 
       {activityHistory.length > 0 && (
         <div className="nex-dashboard-history-footer">
-          <button type="button" className="nex-dashboard-delete-btn" onClick={clearActivityHistory}>
-            Clear History
-          </button>
+          <button type="button" className="nex-dashboard-delete-btn" onClick={clearActivityHistory}>Clear History</button>
           <small>History is stored locally in this browser.</small>
         </div>
       )}
@@ -1570,7 +1472,6 @@ function Dashboard() {
   );
 
   // USAGE OVERVIEW
-
   const renderUsageOverview = () => {
     const usageItems = [
       { label: 'Projects created', value: projects.length, icon: '◈' },
@@ -1593,10 +1494,7 @@ function Dashboard() {
 
         <div className="nex-dashboard-usage-notice">
           <strong>Workspace statistics</strong>
-          <p>
-            These numbers are calculated from the current frontend demo workspace.
-            They are not actual AI provider usage, billing or API consumption.
-          </p>
+          <p>These numbers are calculated from your current workspace. They are not actual AI provider usage, billing or API consumption.</p>
         </div>
 
         <div className="nex-dashboard-usage-grid">
@@ -1618,17 +1516,11 @@ function Dashboard() {
               <h3>Task Completion</h3>
               <p>Completed tasks compared with all current tasks.</p>
             </div>
-            <strong>
-              {tasks.length ? Math.round((completedTasks / tasks.length) * 100) : 0}%
-            </strong>
+            <strong>{tasks.length ? Math.round(completedTasks / tasks.length * 100) : 0}%</strong>
           </div>
 
           <div className="nex-dashboard-progress-track">
-            <span
-              style={{
-                width: `${tasks.length ? (completedTasks / tasks.length) * 100 : 0}%`,
-              }}
-            />
+            <span style={{ width: `${tasks.length ? completedTasks / tasks.length * 100 : 0}%` }} />
           </div>
 
           <small>{completedTasks} completed out of {tasks.length} tasks</small>
@@ -1642,7 +1534,6 @@ function Dashboard() {
   };
 
   // WORKSPACE MANAGEMENT
-
   const renderWorkspaceManagement = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -1665,32 +1556,17 @@ function Dashboard() {
       <form className="nex-dashboard-stack-form" onSubmit={saveWorkspace}>
         <label>
           Workspace name
-          <input
-            value={workspaceNameInput}
-            onChange={(e) => setWorkspaceNameInput(e.target.value)}
-            placeholder="Enter workspace name"
-            maxLength={60}
-            required
-          />
+          <input value={workspaceNameInput} onChange={(e) => setWorkspaceNameInput(e.target.value)} maxLength={60} required />
         </label>
 
         <label>
           Workspace description
-          <textarea
-            value={workspaceDescriptionInput}
-            onChange={(e) => setWorkspaceDescriptionInput(e.target.value)}
-            placeholder="Describe what this workspace is used for..."
-            rows="4"
-            maxLength={250}
-          />
+          <textarea value={workspaceDescriptionInput} onChange={(e) => setWorkspaceDescriptionInput(e.target.value)} rows="4" maxLength={250} />
         </label>
 
         <label>
           Time zone
-          <select
-            value={workspaceTimezoneInput}
-            onChange={(e) => setWorkspaceTimezoneInput(e.target.value)}
-          >
+          <select value={workspaceTimezoneInput} onChange={(e) => setWorkspaceTimezoneInput(e.target.value)}>
             <option value="Asia/Karachi">Pakistan Standard Time (Asia/Karachi)</option>
             <option value="Asia/Dubai">Gulf Standard Time (Asia/Dubai)</option>
             <option value="Europe/London">United Kingdom (Europe/London)</option>
@@ -1702,23 +1578,18 @@ function Dashboard() {
         </label>
 
         <div className="nex-dashboard-workspace-actions">
-          <button type="submit">
-            {workspaceSaved ? 'Saved ✓' : 'Save Workspace'}
-          </button>
-          <button type="button" onClick={resetWorkspaceForm}>
-            Reset Changes
-          </button>
+          <button type="submit">{workspaceSaved ? 'Saved ✓' : 'Save Workspace'}</button>
+          <button type="button" onClick={resetWorkspaceForm}>Reset Changes</button>
         </div>
       </form>
 
       <p className="nex-dashboard-demo-note">
-        Workspace details are saved in this browser on this device. Shared workspace accounts, invitations and cloud synchronization require backend support.
+        Workspace details are saved in this browser. Shared workspace accounts, invitations and cloud synchronization require backend support.
       </p>
     </div>
   );
 
   // SETTINGS
-
   const renderSettings = () => (
     <div className="nex-dashboard-card nex-dashboard-full-card">
       <div className="nex-dashboard-card-heading">
@@ -1756,13 +1627,12 @@ function Dashboard() {
       </div>
 
       <p className="nex-dashboard-demo-note">
-        These preferences are saved in this browser on this device. Account-wide settings and synchronization will require backend support.
+        These preferences are saved in this browser. Account-wide settings and synchronization require backend support.
       </p>
     </div>
   );
 
   // ACTIVE SECTION
-
   const renderActiveSection = () => {
     switch (activeMenu) {
       case 'Projects':
@@ -1793,7 +1663,7 @@ function Dashboard() {
   return (
     <div className="nex-dashboard">
       <aside className="nex-dashboard-sidebar">
-        <a href="/" target="nexora-home" className="nex-dashboard-brand">
+        <a href="/" className="nex-dashboard-brand">
           <span>✦</span> NEXORA
         </a>
 
@@ -1818,7 +1688,7 @@ function Dashboard() {
             <div className="nex-dashboard-avatar">I</div>
             <div>
               <strong>{workspace.name}</strong>
-              <small>Demo Plan</small>
+              <small>Workspace</small>
             </div>
           </div>
         </div>
@@ -1866,7 +1736,7 @@ function Dashboard() {
                     </button>
                   ))}
 
-                  {notifications.length === 0 && <p>No notifications.</p>}
+                  {!notifications.length && <p>No notifications.</p>}
                 </div>
               )}
             </div>
@@ -1900,12 +1770,18 @@ function Dashboard() {
             )}
           </div>
 
-          {renderActiveSection()}
+          {loadingData ? (
+            <div className="nex-dashboard-card">
+              <p>Loading your workspace data...</p>
+            </div>
+          ) : (
+            renderActiveSection()
+          )}
         </section>
 
         <footer className="nex-dashboard-footer">
           © 2026 NEXORA. All rights reserved.
-          <span>Frontend demo workspace</span>
+          <span>Workspace dashboard</span>
         </footer>
       </main>
     </div>
