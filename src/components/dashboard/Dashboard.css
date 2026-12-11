@@ -422,6 +422,7 @@
   }
 }
 
+
 /* Functional Sections */
 
 .nex-dashboard-full-card {
@@ -500,9 +501,51 @@
   background: var(--bg);
 }
 
+/* NEXORA PROJECT CARD SPACING FIX */
+
+.nex-project-card {
+  padding: 36px 56px !important;
+  box-sizing: border-box;
+  gap: 32px !important;
+  align-items: flex-start;
+}
+
+.nex-project-card-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.nex-project-card-actions {
+  flex-shrink: 0;
+  padding: 4px 0 !important;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.nex-project-card-heading,
+.nex-project-description,
+.nex-project-due-date,
+.nex-project-progress-section {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.nex-project-card-actions select,
+.nex-project-card-actions button {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Dashboard Data */
+
 .nex-dashboard-data-main {
   flex: 1;
   min-width: 0;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
 .nex-dashboard-data-main strong,
@@ -2529,12 +2572,34 @@
 
 .nex-dashboard .nex-project-progress-control {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.nex-dashboard .nex-project-progress-control label {
+  display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nex-dashboard .nex-project-progress-control label strong {
+  margin-left: auto;
+  text-align: right;
 }
 
 .nex-dashboard .nex-project-progress-control input[type="range"] {
+  display: block;
   width: 100%;
+  margin: 0;
   accent-color: #7966e8;
   cursor: pointer;
 }
@@ -3097,4 +3162,237 @@
     position: relative;
     margin-bottom: 8px;
   }
+}
+
+
+
+/* =====================================
+   NEXORA - PROFESSIONAL PROJECT CARDS
+===================================== */
+
+.nex-dashboard .nex-project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 155px;
+  align-items: start;
+  gap: 28px;
+  padding: 24px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.nex-dashboard .nex-project-card-main {
+  min-width: 0;
+  width: 100%;
+}
+
+.nex-dashboard .nex-project-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nex-dashboard .nex-project-card-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.nex-dashboard .nex-project-card-title strong {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.nex-dashboard .nex-project-card-title small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nex-dashboard .nex-project-priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nex-dashboard .nex-project-description {
+  margin: 18px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.nex-dashboard .nex-project-due-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.nex-dashboard .nex-project-due-date span {
+  color: var(--muted);
+}
+
+.nex-dashboard .nex-project-due-date strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nex-dashboard .nex-project-progress-section {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.nex-dashboard .nex-project-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+.nex-dashboard .nex-project-progress-heading strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nex-dashboard .nex-project-progress-slider {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #8065e9 0%,
+    #8065e9 var(--project-progress),
+    var(--border) var(--project-progress),
+    var(--border) 100%
+  );
+}
+
+.nex-dashboard .nex-project-progress-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: #8065e9;
+  box-shadow: 0 0 0 1px #8065e9;
+}
+
+.nex-dashboard .nex-project-progress-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: #8065e9;
+  box-shadow: 0 0 0 1px #8065e9;
+}
+
+.nex-dashboard .nex-project-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.nex-dashboard .nex-project-card-actions select,
+.nex-dashboard .nex-project-card-actions button {
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+  .nex-dashboard .nex-project-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .nex-dashboard .nex-project-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nex-dashboard .nex-project-card-actions select {
+    grid-column: 1 / -1;
+  }
+}
+
+/* NEXORA Project Card Spacing Fix */
+.nex-project-card {
+  padding: 36px 56px !important;
+  box-sizing: border-box !important;
+  gap: 32px !important;
+  align-items: flex-start;
+}
+
+.nex-project-card-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.nex-project-card-actions {
+  flex-shrink: 0;
+  padding: 4px 0 !important;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+.nex-project-card-heading,
+.nex-project-description,
+.nex-project-due-date,
+.nex-project-progress-section {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Dashboard Statistics - Card Spacing Fix */
+
+.nex-dashboard-stats {
+  display: grid !important;
+  row-gap: 16px !important;
+  column-gap: 16px !important;
+}
+
+.nex-dashboard-stat-card {
+  min-width: 0;
+  margin: 0 !important;
+  box-sizing: border-box;
 }

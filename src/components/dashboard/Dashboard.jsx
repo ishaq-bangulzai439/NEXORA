@@ -1022,101 +1022,174 @@ function Dashboard() {
           }[priority] || { color: '#a66a12', background: '#fff3d9' };
 
           return (
-            <article className="nex-dashboard-data-row" key={project.id}>
-              <div className="nex-dashboard-data-main">
-                {editingProjectId === project.id ? (
-                  <div className="nex-project-edit-form">
-                    <input value={editProjectName} onChange={(e) => setEditProjectName(e.target.value)} placeholder="Project name" />
-                    <input value={editProjectClient} onChange={(e) => setEditProjectClient(e.target.value)} placeholder="Client name" />
+          
 
-                    <label>
-                      Due Date
-                      <input type="date" value={editProjectDueDate} onChange={(e) => setEditProjectDueDate(e.target.value)} />
-                    </label>
+<article
+  className="nex-dashboard-data-row nex-project-card"
+  key={project.id}
+  style={{
+    padding: '24px 32px',
+    boxSizing: 'border-box',
+    gap: '28px',
+  }}
+>
+  <div
+    className="nex-dashboard-data-main nex-project-card-main"
+    style={{
+      minWidth: 0,
+      padding: '4px 0',
+      boxSizing: 'border-box',
+    }}
+  >
+    {editingProjectId === project.id ? (
+      <div className="nex-project-edit-form">
+        <input
+          value={editProjectName}
+          onChange={(e) => setEditProjectName(e.target.value)}
+          placeholder="Project name"
+        />
 
-                    <label>
-                      Priority
-                      <select value={editProjectPriority} onChange={(e) => setEditProjectPriority(e.target.value)}>
-                        <option value="Low">Low</option>
-                        <option value="Medium">Medium</option>
-                        <option value="High">High</option>
-                        <option value="Urgent">Urgent</option>
-                      </select>
-                    </label>
+        <input
+          value={editProjectClient}
+          onChange={(e) => setEditProjectClient(e.target.value)}
+          placeholder="Client name"
+        />
 
-                    <label>
-                      Description
-                      <textarea rows="4" value={editProjectDescription} onChange={(e) => setEditProjectDescription(e.target.value)} />
-                    </label>
+        <label>
+          Due Date
+          <input
+            type="date"
+            value={editProjectDueDate}
+            onChange={(e) => setEditProjectDueDate(e.target.value)}
+          />
+        </label>
 
-                    <div className="nex-project-action-buttons">
-                      <button type="button" onClick={() => saveProjectEdit(project.id)}>Save Changes</button>
-                      <button type="button" onClick={cancelEditProject}>Cancel</button>
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                      <strong>{project.name}</strong>
-                      <span style={{
-                        color: priorityStyle.color,
-                        background: priorityStyle.background,
-                        padding: '5px 11px',
-                        borderRadius: '20px',
-                        fontSize: '12px',
-                        fontWeight: 700,
-                      }}>
-                        {priority} Priority
-                      </span>
-                    </div>
+        <label>
+          Priority
+          <select
+            value={editProjectPriority}
+            onChange={(e) => setEditProjectPriority(e.target.value)}
+          >
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </label>
 
-                    <small>{project.client || 'Internal'}</small>
-                    <p style={{ margin: '10px 0', color: 'var(--muted)', fontSize: '13px', lineHeight: 1.6 }}>
-                      {project.description || 'No project description added yet.'}
-                    </p>
+        <label>
+          Description
+          <textarea
+            rows="4"
+            value={editProjectDescription}
+            onChange={(e) => setEditProjectDescription(e.target.value)}
+          />
+        </label>
 
-                    <small>
-                      Due Date: {project.dueDate
-                        ? new Date(`${project.dueDate}T00:00:00`).toLocaleDateString()
-                        : 'Not set'}
-                    </small>
-                  </>
-                )}
+        <div className="nex-project-action-buttons">
+          <button type="button" onClick={() => saveProjectEdit(project.id)}>
+            Save Changes
+          </button>
+          <button type="button" onClick={cancelEditProject}>
+            Cancel
+          </button>
+        </div>
+      </div>
+    ) : (
+      <>
+        <div className="nex-project-card-heading">
+          <div className="nex-project-card-title">
+            <strong>{project.name}</strong>
+            <small>{project.client || 'Internal'}</small>
+          </div>
 
-                <div className="nex-dashboard-progress-track">
-                  <span style={{ width: `${project.progress}%` }} />
-                </div>
+          <span
+            className="nex-project-priority"
+            style={{
+              color: priorityStyle.color,
+              background: priorityStyle.background,
+            }}
+          >
+            {priority} Priority
+          </span>
+        </div>
 
-                <div className="nex-project-progress-control">
-                  <label>Progress: <strong>{project.progress}%</strong></label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value={project.progress}
-                    onChange={(e) => updateProjectProgress(project.id, e.target.value)}
-                    aria-label={`Update progress for ${project.name}`}
-                  />
-                </div>
-              </div>
+        <p className="nex-project-description">
+          {project.description || 'No project description added yet.'}
+        </p>
 
-              <div className="nex-project-management-actions">
-                <select
-                  value={project.status}
-                  onChange={(e) => updateProjectStatus(project.id, e.target.value)}
-                  aria-label={`Status for ${project.name}`}
-                >
-                  <option value="Planning">Planning</option>
-                  <option value="In Progress">In Progress</option>
-                  <option value="Review">Review</option>
-                  <option value="Completed">Completed</option>
-                </select>
+        <div className="nex-project-due-date">
+          <span>Due date</span>
+          <strong>
+            {project.dueDate
+              ? new Date(`${project.dueDate}T00:00:00`).toLocaleDateString()
+              : 'Not set'}
+          </strong>
+        </div>
+      </>
+    )}
 
-                <button type="button" onClick={() => startEditProject(project)} disabled={editingProjectId !== null && editingProjectId !== project.id}>Edit</button>
-                <button type="button" className="nex-dashboard-delete-btn" onClick={() => deleteProject(project.id)}>Delete</button>
-              </div>
-            </article>
+    <div className="nex-project-progress-section">
+      <div className="nex-project-progress-heading">
+        <span>Project progress</span>
+        <strong>{project.progress}%</strong>
+      </div>
+
+      <input
+        className="nex-project-progress-slider"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value={project.progress}
+        onChange={(e) =>
+          updateProjectProgress(project.id, e.target.value)
+        }
+        aria-label={`Update progress for ${project.name}`}
+        style={{
+          '--project-progress': `${project.progress}%`,
+        }}
+      />
+    </div>
+  </div>
+
+  <div
+    className="nex-project-management-actions nex-project-card-actions"
+    style={{
+      flexShrink: 0,
+      padding: '4px 0',
+      boxSizing: 'border-box',
+    }}
+  >
+    <select
+      value={project.status}
+      onChange={(e) => updateProjectStatus(project.id, e.target.value)}
+      aria-label={`Status for ${project.name}`}
+    >
+      <option value="Planning">Planning</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Review">Review</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+    <button
+      type="button"
+      onClick={() => startEditProject(project)}
+      disabled={editingProjectId !== null && editingProjectId !== project.id}
+    >
+      Edit
+    </button>
+
+    <button
+      type="button"
+      className="nex-dashboard-delete-btn"
+      onClick={() => deleteProject(project.id)}
+    >
+      Delete
+    </button>
+  </div>
+</article>
+
           );
         })}
 
